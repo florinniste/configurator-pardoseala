@@ -27,6 +27,13 @@ button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(-
 .rooms input,.rooms select,.cg input,.gr select{font-size:15px}
 @media(max-width:600px){.rooms input,.rooms select{font-size:14px}.cg input{font-size:15px}.rooms input.num{font-size:14px}}
 </style>
+<style>
+.rooms tfoot td{font-weight:800;font-size:15px;border-top:2px solid var(--navy);border-bottom:0;padding:8px 6px;white-space:nowrap}
+.rooms tfoot #tA{text-align:center;color:var(--navy)}.rooms tfoot #tC{text-align:end}.rooms tfoot #tT{text-align:center}
+:root[data-theme=dark] .rooms tfoot #tA{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rooms tfoot #tA{color:var(--ink)}}
+@media(max-width:600px){.rooms tfoot #tC,.rooms tfoot #tA,.rooms tfoot #tT{display:none}.rooms tfoot td{white-space:normal}.rooms tfoot td{font-size:14px;padding:8px 3px}#pDate{display:flex;flex-direction:column}#pDate>.client{order:1}#pDate>main{order:2}#pDate>.kpis{order:3}#pDate>.go{order:4}}
+</style>
 </head>
 <body>
 
@@ -153,6 +160,7 @@ legend{font-weight:700;margin-bottom:8px}
   <div class="scroll"><table class="rooms" id="rooms">
     <thead><tr><th>Nivel</th><th>Cameră</th><th><span class="lg">Suprafață (mp)</span><span class="sm">mp</span></th><th style="text-align:end" title="Un circuit acoperă cel mult 9 mp (circa 90 m de țeavă)"><span class="lg">Circuite (buc)</span><span class="sm">Circ.</span></th><th class="thx" title="Termostat în cameră (comandă servomotoarele circuitelor ei)">Termostat</th><th></th></tr></thead>
     <tbody id="rb"></tbody>
+    <tfoot><tr class="rtot"><td colspan="2">Total <span id="tN" class="pc" style="display:inline"></span><span class="sm" id="tM"></span></td><td id="tA"></td><td id="tC"></td><td id="tT"></td><td></td></tr></tfoot>
   </table></div>
   <ul id="cbl" role="listbox" aria-label="Camere" hidden></ul>
   <div class="bar">
@@ -164,7 +172,6 @@ legend{font-weight:700;margin-bottom:8px}
   <div id="warn"></div>
 </section>
 <aside class="opts">
-  <div><h2>Opțiuni</h2><p class="sub">Alegerile schimbă lista de materiale.</p></div>
   <fieldset><legend>Tip sistem</legend><div class="seg">
     <label><input type="radio" name="sys" value="clasic" checked><span>Clasic, placă cu nuturi 40 mm</span></label>
     <label><input type="radio" name="sys" value="spider"><span>Spider, șapă subțire 28 mm</span></label>
@@ -271,6 +278,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   main.wrap>section>.scroll{flex:1;min-height:0;overflow:auto;border-bottom:1px solid var(--line)}
   main.wrap h2{font-size:18px;margin:0 0 6px}main.wrap .sub{display:none}
   .rooms th{position:sticky;top:0;background:var(--bg);z-index:2;padding:4px 6px}
+  .rooms tfoot td{position:sticky;bottom:0;background:var(--bg);z-index:2}
   .rooms td{padding:3px 6px}.rooms .x{min-height:34px}
   .bar{margin-top:8px}.bar button{min-height:36px;padding:5px 12px}
   #warn{flex:none;max-height:22vh;overflow:auto}.note{margin-top:6px;padding:6px 10px;font-size:13px}
@@ -389,6 +397,7 @@ function render(){
     <div class="gl">${g.rs.map(r=>`<label class="gr"><span>${esc(r.n)}</span><span class="gm">${int(r.a)} mp · ${r.c} circ.</span>${r.c>MAXC||r.a>MAXA?'<span class="gm">împărțită automat</span>':`<select data-gi="${r.i}" aria-label="Distribuitor pentru ${esc(r.n)}">${opts(r.d)}</select>`}</label>`).join('')}</div>
     <div class="gts">${tot}</div>${g.man?`<button type="button" class="gauto" data-auto="${esc(g.l)}">Revino la propunerea optimă</button>`:''}</div>`}).join('');
   $('thsum').innerHTML=`<b>Termostate:</b> ${r.TH} din ${r.NR} camere · <b>Servomotoare:</b> ${r.SV} din ${r.C} circuite${r.TH<r.NR?'<br><span class="pc" style="display:inline">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</span>':''}`;
+  $('tN').textContent=`(${r.NR} camere)`;$('tA').textContent=r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2})+' mp':'—';$('tC').textContent=r.C;$('tT').textContent=r.TH;$('tM').textContent=` · ${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0} mp · ${r.TH} termostate`;
   $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' m';$('kN').textContent=r.N;
   $('kTot').textContent=ron(r.tot);$('gTot').textContent=ron(r.tot);$('tot').textContent=ron(r.tot);
   $('facts').innerHTML=[...(cliRows().length?cliRows():[['Client','—']]),['Data',today()],['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' m'],['Termostate',r.TH],['Servomotoare',r.SV],['Sistem',sysTxt()],['Distribuitoare',`${r.N} · ${modeTxt()}`]].map(([a,b])=>`<div><span>${a}: </span><b>${esc(b)}</b></div>`).join('');
