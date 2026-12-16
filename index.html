@@ -270,7 +270,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   <div class="acts">
     <button id="back" type="button">← Modifică datele</button>
     <button id="copy" type="button">Copiază oferta</button>
-    <button class="prim" id="pdf" type="button" hidden>Descarcă PDF</button>
+    <button class="prim" id="pdf" type="button">Vezi PDF</button>
     <button class="prim" id="xls" type="button" hidden>Descarcă Excel</button>
   </div>
   <div class="facts" id="facts"></div>
@@ -331,9 +331,23 @@ details li.p{list-style:none;margin-inline-start:-18px}
   #msg{min-height:0;margin:4px 0}
 }
 </style>
+<div id="pv" class="pv" hidden role="dialog" aria-modal="true" aria-label="Previzualizare PDF">
+  <div class="pvbar"><b>Previzualizare ofertă PDF</b><span id="pvinfo" class="pc"></span><span class="pvsp"></span><button class="prim" id="pvsave" type="button" hidden>Salvează PDF</button><button id="pvclose" type="button">Închide</button></div>
+  <div id="pvpages" class="pvpages"></div>
+</div>
+<style>
+.pv{position:fixed;inset:0;z-index:100;background:rgba(20,26,34,.78);display:flex;flex-direction:column}
+.pv[hidden]{display:none!important}
+.pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
+.pvbar .pc{display:inline}.pvsp{flex:1}
+.pvpages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px;-webkit-overflow-scrolling:touch}
+.pvpages canvas{background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:100%;height:auto}
+.pvmsg{color:#fff;margin-top:40px;font-size:16px}
+@media(max-width:600px){.pvbar{gap:8px;padding:8px 10px}.pvbar b{font-size:15px}.pvbar button{flex:1;white-space:nowrap;font-size:15px;padding:8px 10px;min-height:44px}.pvsp{flex-basis:100%;height:0}.pvpages{padding:8px}}
+</style>
 <script>
 {
-const LIB={pdf:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js',fonts:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js',xls:'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'};
+const LIB={pdfjs:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfjsw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',pdf:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js',fonts:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js',xls:'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'};
 const LV=['demisol','parter','etaj 1','etaj 2','etaj 3','mansarda'];
 const LVMIG=v=>LV.includes(v)?v:(String(v).replace(/_\d$/,'').trim()||'parter');
 const MAXA=90,MAXC=12;
@@ -531,6 +545,24 @@ async function makeXLS(){
   return new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 
+let pvBlob=null,pvName='';
+async function previewPDF(){
+  const btn=$('pdf'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Se pregătește…';
+  $('pv').hidden=false;document.body.style.overflow='hidden';$('pvsave').hidden=!dl;$('pvinfo').textContent='';
+  $('pvpages').innerHTML='<div class="pvmsg">Se generează PDF-ul…</div>';
+  try{pvBlob=await makePDF();pvName=fname('pdf');
+    await loadJS(LIB.pdfjsw);await loadJS(LIB.pdfjs);
+    const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=LIB.pdfjsw;
+    const doc=await lib.getDocument({data:new Uint8Array(await pvBlob.arrayBuffer())}).promise;
+    $('pvpages').innerHTML='';$('pvinfo').textContent=`${doc.numPages} ${doc.numPages===1?'pagină':'pagini'}`;
+    const W=Math.min($('pvpages').clientWidth-32,900),dpr=Math.min(2,window.devicePixelRatio||1);
+    for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),v0=pg.getViewport({scale:1}),sc=W/v0.width,vp=pg.getViewport({scale:sc*dpr});
+      const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width=Math.round(vp.width/dpr)+'px';$('pvpages').appendChild(c);
+      await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}
+  }catch(e){$('pvpages').innerHTML='<div class="pvmsg">Nu s-a putut genera previzualizarea. Verifică conexiunea și încearcă din nou.</div>'}
+  finally{btn.disabled=false;btn.textContent=lbl}
+}
+function closePV(){$('pv').hidden=true;document.body.style.overflow='';$('pvpages').innerHTML=''}
 async function exportFile(kind){
   const btn=$(kind);const lbl=btn.textContent;btn.disabled=true;btn.textContent='Se pregătește…';
   try{const blob=kind==='pdf'?await makePDF():await makeXLS();await dl.save({filename:fname(kind==='pdf'?'pdf':'xlsx'),data:blob});flash('Fișierul a fost descărcat.')}
@@ -582,7 +614,8 @@ $('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))locati
 $('grpbox').addEventListener('change',e=>{const t=e.target.closest('[data-gi]');if(!t)return;const i=+t.dataset.gi,l=rooms[i][0];for(const g of last.grp.filter(g=>g.l===l))for(const r of g.rs)if(!(+rooms[r.i][3]))rooms[r.i][3]=r.d;rooms[i][3]=+t.value;render()});
 $('grpbox').addEventListener('click',e=>{const b=e.target.closest('[data-auto]');if(!b)return;for(const r of rooms)if(r[0]===b.dataset.auto)r[3]='';render()});narrow.addEventListener?.('change',()=>{drawRooms();render()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(offerText());flash('Oferta a fost copiată. O poți lipi într-un e-mail sau document.')}catch(e){flash('Copierea nu e permisă aici. Selectează tabelul și copiază-l manual.')}};
-$('pdf').onclick=()=>exportFile('pdf');$('xls').onclick=()=>exportFile('xls');
+$('pdf').onclick=previewPDF;$('pvclose').onclick=closePV;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)closePV()});
+$('pvsave').onclick=async()=>{if(!pvBlob||!dl)return;try{await dl.save({filename:pvName,data:pvBlob});$('pvinfo').textContent='PDF salvat.'}catch(e){$('pvinfo').textContent='Salvarea a fost anulată.'}};$('xls').onclick=()=>exportFile('xls');
 
 Promise.all([fetch('prices.json').then(r=>r.json()),fetch('catalog.json').then(r=>r.json()).catch(()=>({}))]).then(([d,c])=>{meta=d;cat=c;
   const dt=new Date(d.updated+'T12:00:00').toLocaleDateString('ro-RO');
@@ -593,7 +626,7 @@ Promise.all([fetch('prices.json').then(r=>r.json()),fetch('catalog.json').then(r
 (async()=>{try{
   if(!window.claude){dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}}}
   else dl=await window.claude.use('downloads');
-  if(dl){$('pdf').hidden=false;$('xls').hidden=false}}catch(e){}})();
+  if(dl){$('xls').hidden=false}}catch(e){}})();
 }
 </script>
 </body>
