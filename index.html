@@ -89,7 +89,7 @@ h2{font-size:22px;font-weight:800;margin-bottom:4px}
 
 .rooms .x{min-height:40px;width:40px;padding:0;border:0;color:var(--mute);font-size:20px}
 .rooms .x:hover{color:var(--red)}
-@media(max-width:600px){.rooms thead{display:none}.rooms tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"l n x" "a b i";gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.rooms td{border:0;padding:0}.rooms td:nth-child(1){grid-area:l}.rooms td:nth-child(2){grid-area:n}.rooms td:nth-child(3){grid-area:a}.rooms td:nth-child(4){grid-area:b}.rooms td:nth-child(5){grid-area:i;align-self:center;font-size:12px;text-align:center;white-space:normal}.rooms td:nth-child(5):not(:empty)::after{content:" mp"}.rooms td:nth-child(6){display:none}.rooms td:nth-child(7){grid-area:x}.rooms input.num{width:100%}.rooms select,.rooms input.nm{min-width:0}}
+@media(max-width:600px){.rooms thead{display:none}.rooms tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"l n x" "a i i";gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.rooms td{border:0;padding:0}.rooms td:nth-child(1){grid-area:l}.rooms td:nth-child(2){grid-area:n}.rooms td:nth-child(3){grid-area:a}.rooms td:nth-child(4){grid-area:i;align-self:center;text-align:start;font-size:13px}.rooms td:nth-child(4):not(:empty)::after{content:" circuite"}.rooms td:nth-child(5){grid-area:x}.rooms input.num{width:100%}.rooms select,.rooms input.nm{min-width:0}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lv{margin-top:18px;display:grid;gap:6px}
 .lvr{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
@@ -128,9 +128,9 @@ legend{font-weight:700;margin-bottom:8px}
 <main class="wrap">
 <section style="position:relative">
   <h2>Camerele</h2>
-  <p class="sub">Dimensiuni în metri. Un circuit acoperă cel mult 9 mp, adică circa 90 m de țeavă. Un nivel peste 90 mp sau peste 12 circuite se împarte pe mai multe distribuitoare.</p>
+  <p class="sub">Introdu suprafața fiecărei camere, în mp. Un circuit acoperă cel mult 9 mp, adică circa 90 m de țeavă. Un nivel peste 90 mp sau peste 12 circuite se împarte pe mai multe distribuitoare.</p>
   <div class="scroll"><table class="rooms" id="rooms">
-    <thead><tr><th>Nivel</th><th>Cameră</th><th>Lungime (m)</th><th>Lățime (m)</th><th style="text-align:end">Suprafață (mp)</th><th style="text-align:end" title="Un circuit acoperă cel mult 9 mp (circa 90 m de țeavă)">Circuite (buc)</th><th></th></tr></thead>
+    <thead><tr><th>Nivel</th><th>Cameră</th><th>Suprafață (mp)</th><th style="text-align:end" title="Un circuit acoperă cel mult 9 mp (circa 90 m de țeavă)">Circuite (buc)</th><th></th></tr></thead>
     <tbody id="rb"></tbody>
   </table></div>
   <ul id="cbl" role="listbox" aria-label="Camere" hidden></ul>
@@ -148,11 +148,7 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="sys" value="clasic" checked><span>Clasic, placă cu nuturi 40 mm</span></label>
     <label><input type="radio" name="sys" value="spider"><span>Spider, șapă subțire 28 mm</span></label>
   </div></fieldset>
-  <fieldset><legend>Distribuitoare</legend><div class="seg">
-    <label><input type="radio" name="mode" value="kit" checked><span>Kit complet echipat</span></label>
-    <label><input type="radio" name="mode" value="comp"><span>Componente separate</span></label>
-  </div></fieldset>
-  <fieldset><legend>Grup de pompare și amestec</legend><div class="seg">
+  <fieldset><legend>Kit distribuitor cu grup de pompare și amestec</legend><div class="seg">
     <label><input type="radio" name="pump" value="da" checked><span>Da</span></label>
     <label><input type="radio" name="pump" value="nu"><span>Nu</span></label>
   </div></fieldset>
@@ -218,7 +214,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
     <tbody id="ob"></tbody>
   </table></div>
   <div class="sum"><div><span>Total cu TVA</span><b id="tot">0 lei</b></div></div>
-  <p class="fine">Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj. „Site” înseamnă prețul curent de pe radox.ro/magazin; „listă” înseamnă lista de prețuri Radox, pentru produsele care nu sunt pe site.</p>
+  <p class="fine">Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj. „Site” înseamnă prețul curent de pe radox.ro/magazin; „listă” înseamnă lista de prețuri Radox, pentru produsele care nu sunt pe site. Banda perimetrală este estimată din suprafața camerelor.</p>
 </div></section>
 </div>
 
@@ -252,7 +248,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   .gobtn{width:100%;min-height:48px;background:var(--red);border-color:var(--red);color:#fff;font-size:17px}
   .kpis .wrap{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr) minmax(0,1.1fr)}
   .rooms select{min-width:7.5em}.rooms input.nm{min-width:8em}.rooms input.num{width:4.4em}
-  .rooms th:nth-child(5),.rooms th:nth-child(6){white-space:normal}
+  .rooms th:nth-child(3),.rooms th:nth-child(4){white-space:normal}
   .ohd{flex:none}.ohd .wrap{padding-block:8px}.facts{font-size:14px}.acts button{min-height:38px;padding:5px 14px}
   .offer{flex:1;min-height:0;overflow:auto;padding-block:0 16px}
   .ot th{position:sticky;top:0;background:var(--bg);z-index:2}
@@ -267,7 +263,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
 const LIB={pdf:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js',fonts:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js',xls:'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'};
 const LV=['demisol_1','demisol_2','parter_1','parter_2','etaj 1_1','etaj 1_2','etaj 2_1','etaj 2_2','mansarda_1','mansarda_2'];
 const LVN={'demisol_1':'Demisol 1','demisol_2':'Demisol 2','parter_1':'Parter 1','parter_2':'Parter 2','etaj 1_1':'Etaj 1 · 1','etaj 1_2':'Etaj 1 · 2','etaj 2_1':'Etaj 2 · 1','etaj 2_2':'Etaj 2 · 2','mansarda_1':'Mansardă 1','mansarda_2':'Mansardă 2'};
-const DEMO=[['parter_1','Hol',2,3],['parter_1','Baie P',2,2.3],['parter_1','Living',7,4],['parter_1','Bucătărie',4,5],['etaj 1_1','Hol',2,5],['etaj 1_1','Dormitor 1',5,6],['etaj 1_1','Dormitor 2',4,5],['etaj 1_1','Dormitor 3',4,5],['etaj 1_1','Baie etaj',2.5,3.5]];
+const DEMO=[['parter_1','Hol',6],['parter_1','Baie',4.6],['parter_1','Living',28],['parter_1','Bucătărie',20],['etaj 1_1','Hol',10],['etaj 1_1','Dormitor matrimonial',30],['etaj 1_1','Dormitor',20],['etaj 1_1','Cameră copii',20],['etaj 1_1','Baie',8.75]];
 const K='radox-pardoseala-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ron=v=>v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+' lei';
@@ -281,24 +277,23 @@ const CL=()=>Object.fromEntries(Object.entries(CF).map(([k,id])=>[k,$(id).value.
 const cliRows=()=>{const c=CL();return [['Client',c.n],['Proiect',c.p],['Telefon',c.t],['E-mail',c.e]].filter(x=>x[1])};
 let meta=null,cat={},rooms=[],undoRow=null,last=null,dl=null;
 
-function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.rooms)){rooms=s.rooms;for(const k of['sys','mode','pump']){const e=document.querySelector(`input[name=${k}][value="${s[k]}"]`);if(e)e.checked=true}const c=typeof s.cl==='string'?{n:s.cl}:(s.cl||{});for(const [k,id] of Object.entries(CF))$(id).value=c[k]||'';return}}catch(e){}rooms=DEMO.map(r=>[...r])}
-function save(){try{localStorage.setItem(K,JSON.stringify({rooms,cl:CL(),sys:opt('sys'),mode:opt('mode'),pump:opt('pump')}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.rooms)){rooms=s.rooms.map(r=>r.length>=4?[r[0],r[1],(num(r[2])*num(r[3]))?+(num(r[2])*num(r[3])).toFixed(2):'']:r);for(const k of['sys','pump']){const e=document.querySelector(`input[name=${k}][value="${s[k]}"]`);if(e)e.checked=true}const c=typeof s.cl==='string'?{n:s.cl}:(s.cl||{});for(const [k,id] of Object.entries(CF))$(id).value=c[k]||'';return}}catch(e){}rooms=DEMO.map(r=>[...r])}
+function save(){try{localStorage.setItem(K,JSON.stringify({rooms,cl:CL(),sys:opt('sys'),pump:opt('pump')}))}catch(e){}}
 
 function drawRooms(){
   if(typeof cbClose==='function')try{cbClose()}catch(e){}
   $('rb').innerHTML=rooms.map((r,i)=>`<tr>
   <td><select data-i="${i}" data-k="0" aria-label="Nivel">${LV.map(l=>`<option value="${l}"${l===r[0]?' selected':''}>${LVN[l]}</option>`).join('')}</select></td>
   <td><div class="cb"><input class="nm" data-i="${i}" data-k="1" value="${esc(r[1])}" placeholder="Alege sau scrie" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cbl" aria-label="Cameră"><button class="cbb" type="button" data-cb="${i}" tabindex="-1" aria-label="Arată lista de camere">▾</button></div></td>
-  <td><input class="num" data-i="${i}" data-k="2" inputmode="decimal" value="${esc(r[2])}" placeholder="lungime" aria-label="Lungime (m)"></td>
-  <td><input class="num" data-i="${i}" data-k="3" inputmode="decimal" value="${esc(r[3])}" placeholder="lățime" aria-label="Lățime (m)"></td>
-  <td class="n" id="a${i}"></td><td class="n" id="c${i}"></td>
+  <td><input class="num" data-i="${i}" data-k="2" inputmode="decimal" value="${esc(r[2])}" placeholder="mp" aria-label="Suprafață (mp)"></td>
+  <td class="n" id="c${i}"></td>
   <td><button class="x" data-del="${i}" type="button" aria-label="Șterge camera">×</button></td></tr>`).join('');
 }
 
 function calc(){
-  const sys=opt('sys'),mode=opt('mode'),pump=opt('pump')==='da';
+  const sys=opt('sys'),mode='kit',pump=opt('pump')==='da';
   let A=0,T=0,C=0,TH=0,PER=0;const lv={};
-  rooms.forEach(r=>{const L=num(r[2]),W=num(r[3]),a=L*W;if(!a)return;const c=Math.ceil(a/9);A+=a;T+=a*10;C+=c;TH++;PER+=(L+W)*2;(lv[r[0]]??={a:0,c:0});lv[r[0]].a+=a;lv[r[0]].c+=c});
+  rooms.forEach(r=>{const a=num(r[2]);if(!a)return;const c=Math.ceil(a/9);A+=a;T+=a*10;C+=c;TH++;PER+=4*Math.sqrt(a);(lv[r[0]]??={a:0,c:0});lv[r[0]].a+=a;lv[r[0]].c+=c});
   const q={},add=(c,n)=>{if(n>0)q[c]=(q[c]||0)+n};
   const dist=[],notes=[];
   for(const l of LV){const v=lv[l];if(!v)continue;const k=Math.ceil(v.c/12);
@@ -320,12 +315,12 @@ function calc(){
 }
 
 const sysTxt=()=>opt('sys')==='clasic'?'Clasic, placă cu nuturi 40 mm':'Spider, șapă subțire 28 mm';
-const modeTxt=()=>(opt('mode')==='kit'?'Kit complet':'Componente')+(opt('pump')==='da'?', cu grup de pompare':', fără grup de pompare');
+const modeTxt=()=>'Kit complet echipat'+(opt('pump')==='da'?', cu grup de pompare și amestec':', fără grup de pompare');
 const today=()=>new Date().toLocaleDateString('ro-RO');
 
 function render(){
   const r=calc();last=r;
-  rooms.forEach((x,i)=>{const a=num(x[2])*num(x[3]);const ea=$('a'+i),ec=$('c'+i);if(ea)ea.textContent=a?a.toLocaleString('ro-RO',{maximumFractionDigits:2}):'';if(ec)ec.textContent=a?Math.ceil(a/9):''});
+  rooms.forEach((x,i)=>{const a=num(x[2]);const ec=$('c'+i);if(ec)ec.textContent=a?Math.ceil(a/9):''});
   const mx=Math.max(90,...Object.values(r.lv).map(v=>v.a));
   $('lv').innerHTML=LV.filter(l=>r.lv[l]).map(l=>{const v=r.lv[l];return `<div class="lvr"><span>${LVN[l]}</span><div class="t"><i class="${v.a>90||v.c>12?'hot':''}" style="width:${(v.a/mx*100).toFixed(1)}%"></i></div><span>${int(v.a)} mp · ${v.c} circ.</span></div>`}).join('');
   $('warn').innerHTML=r.notes.map(n=>`<div class="note">${esc(n)}</div>`).join('');
@@ -464,9 +459,9 @@ $('rb').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)retur
 $('rb').addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'){rooms[+t.dataset.i][0]=t.value;render()}});
 $('rb').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=+b.dataset.del;undoRow=[i,rooms[i]];rooms.splice(i,1);$('undo').hidden=false;drawRooms();render()});
 $('undo').onclick=()=>{if(undoRow){rooms.splice(undoRow[0],0,undoRow[1]);undoRow=null;$('undo').hidden=true;drawRooms();render()}};
-$('add').onclick=()=>{rooms.push([rooms.at(-1)?.[0]||'parter_1','Camera '+(rooms.length+1),'','']);drawRooms();render();$('rb').querySelectorAll('tr:last-child input')[1]?.focus()};
+$('add').onclick=()=>{rooms.push([rooms.at(-1)?.[0]||'parter_1','Camera '+(rooms.length+1),'']);drawRooms();render();$('rb').querySelector('tr:last-child input.nm')?.select()};
 $('demo').onclick=()=>{rooms=DEMO.map(r=>[...r]);drawRooms();render()};
-$('clr').onclick=()=>{undoRow=null;$('undo').hidden=true;rooms=[['parter_1','Camera 1','','']];drawRooms();render()};
+$('clr').onclick=()=>{undoRow=null;$('undo').hidden=true;rooms=[['parter_1','Camera 1','']];drawRooms();render()};
 document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',render));
 for(const id of Object.values(CF))$(id).addEventListener('input',render);
 $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
