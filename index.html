@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797453320';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797453723';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -178,10 +178,13 @@ legend{font-weight:700;margin-bottom:8px}
 .go button{background:var(--red);border-color:var(--red);color:#fff;font-size:18px;padding:12px 28px;min-height:56px}
 </style>
 <section class="kpis" aria-label="Rezumat"><div class="wrap">
+  <div class="k"><span>Camere</span><b id="kR">0</b></div>
   <div class="k"><span>Suprafață</span><b id="kA">0 mp</b></div>
   <div class="k"><span>Circuite</span><b id="kC">0</b></div>
   <div class="k"><span>Țeavă</span><b id="kT">0 ml</b></div>
   <div class="k"><span>Distribuitoare</span><b id="kN">0</b></div>
+  <div class="k"><span>Termostate</span><b id="kTH">0</b></div>
+  <div class="k"><span>Servomotoare</span><b id="kSV">0</b></div>
   <div class="k kgo" hidden><button class="gobtn" type="button" data-go>Vezi oferta</button></div>
 </div></section>
 <main class="wrap">
@@ -321,7 +324,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   .go{display:none}
   .kgo[hidden]{display:flex!important}.kgo{display:flex;align-items:center;justify-content:center;padding:6px 0 6px 14px;border:0}
   .gobtn{width:100%;min-height:48px;background:var(--red);border-color:var(--red);color:#fff;font-size:17px}
-  .kpis .wrap{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr)}
+  .kpis .wrap{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.5fr)}
   .rooms select{min-width:7.5em}.rooms input.nm{min-width:8em}.rooms input.num{width:4.4em}
   .rooms th:nth-child(3),.rooms th:nth-child(4){white-space:normal}
   .ohd{flex:none}.ohd .wrap{padding-block:8px}.facts{font-size:14px}.acts button{min-height:38px;padding:5px 14px}
@@ -379,6 +382,8 @@ details>summary{color:var(--gtx)!important;background:var(--gbg);border:1px soli
 }
 .go .wrap{justify-content:flex-end}@media(max-width:700px){#toOffer{width:100%}}
 @media (min-width:900px){main.wrap>section>.concl{margin-top:10px;flex:none;padding:8px 14px}main.wrap>section>.concl .ch{margin-bottom:2px}main.wrap>section>.concl .cg2{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px 12px}main.wrap>section>.concl .cg2 b{font-size:20px}}
+@media (min-width:900px){main.wrap>section>.concl .ch,main.wrap>section>.concl .cg2{display:none}main.wrap>section>.concl:not(:has(.cn)){display:none}main.wrap>section>.concl{border:0;padding:0}}
+@media (min-width:900px){.kpis .k b{white-space:nowrap}}@media (min-width:900px) and (max-width:1200px){.kpis .k b{font-size:18px}.kpis .k{padding-inline:10px}}
 </style>
 <script>
 {
@@ -481,7 +486,7 @@ function render(){
     <div class="gts">${tot}</div>${g.man?`<button type="button" class="gauto" data-auto="${esc(g.l)}">Revino la propunerea optimă</button>`:''}</div>`}).join('');
   $('concl').innerHTML=`<div class="ch">Total proiect</div><div class="cg2"><div><b>${r.NR}</b><span>camere</span></div><div><b>${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0}</b><span>mp</span></div><div><b>${r.C}</b><span>circuite</span></div><div><b>${int(r.T)}</b><span>ml țeavă</span></div><div><b>${r.N}</b><span>distribuitoare</span></div><div><b>${r.TH}</b><span>termostate</span></div><div><b>${r.SV}</b><span>servomotoare</span></div></div>`+(r.TH<r.NR?'<p class="cn">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</p>':'');
   {const ir=inRooms();const lvs=[...new Set(ir.map(x=>x.l))];const cards=`<div class="lvc">${lvs.map(L=>{const xs=ir.filter(x=>x.l===L);return `<div class="lvk"><h5>${esc(L)}</h5><div class="lvg">${xs.map(x=>`<span>${esc(x.n)}</span><span>${esc(mp(x.a))}</span><span>${x.t?'termostat':'—'}</span>`).join('')}</div><div class="lvt"><span>${xs.length} camere</span><span>${esc(mp(xs.reduce((a,x)=>a+x.a,0)))}</span><span>${xs.filter(x=>x.t).length} term.</span></div></div>`}).join('')}</div>`;$('inp').innerHTML=`<div class="io">${inOpts().map(([a,b])=>`<div><span>${esc(a)}:</span><b>${esc(b)}</b></div>`).join('')}</div><table class="rt"><thead><tr><th>Nivel</th><th>Cameră</th><th class="n">Suprafață</th><th class="n">Termostat</th></tr></thead><tbody>${ir.map(x=>`<tr><td>${esc(x.l)}</td><td>${esc(x.n)}</td><td class="n">${esc(mp(x.a))}</td><td class="n">${x.t?'da':'nu'}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total ${ir.length} camere</td><td class="n">${esc(mp(r.A))}</td><td class="n">${ir.filter(x=>x.t).length}</td></tr></tfoot></table>`+cards}
-  $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' ml';$('kN').textContent=r.N;
+  $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' ml';$('kN').textContent=r.N;$('kR').textContent=r.NR;$('kTH').textContent=r.TH;$('kSV').textContent=r.SV;
   r.totN=r.gOrder.reduce((s,g)=>s+r.groups[g].reduce((a,[it,n])=>a+(it.p?netOf(it.p*n):0),0),0);r.totV=r2(r.tot-r.totN);
   $('tot').textContent=ron(r.tot);$('totN').textContent=ron(r.totN);$('totV').textContent=ron(r.totV);
   const fb=(t,rows)=>`<div class="fbox"><h4>${t}</h4><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
