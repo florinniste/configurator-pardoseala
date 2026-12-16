@@ -34,6 +34,13 @@ button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(-
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rooms tfoot #tA{color:var(--ink)}}
 @media(max-width:600px){.rooms tfoot #tC,.rooms tfoot #tA,.rooms tfoot #tT{display:none}.rooms tfoot td{white-space:normal}.rooms tfoot td{font-size:14px;padding:8px 3px}#pDate{display:flex;flex-direction:column}#pDate>.client{order:1}#pDate>main{order:2}#pDate>.kpis{order:3}#pDate>.go{order:4}}
 </style>
+<style>
+.concl{border:2px solid var(--navy);border-radius:10px;padding:10px 12px}
+.ch{font-weight:800;font-size:15px;margin-bottom:6px}
+.cg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
+.cg2 div{display:flex;flex-direction:column}.cg2 b{font-size:20px;font-weight:800;line-height:1.1}.cg2 span{font-size:12px;color:var(--mute)}
+.cn{margin:8px 0 0;font-size:13px;color:var(--mute)}
+</style>
 </head>
 <body>
 
@@ -160,7 +167,6 @@ legend{font-weight:700;margin-bottom:8px}
   <div class="scroll"><table class="rooms" id="rooms">
     <thead><tr><th>Nivel</th><th>Cameră</th><th><span class="lg">Suprafață (mp)</span><span class="sm">mp</span></th><th style="text-align:end" title="Un circuit acoperă cel mult 9 mp (circa 90 m de țeavă)"><span class="lg">Circuite (buc)</span><span class="sm">Circ.</span></th><th class="thx" title="Termostat în cameră (comandă servomotoarele circuitelor ei)">Termostat</th><th></th></tr></thead>
     <tbody id="rb"></tbody>
-    <tfoot><tr class="rtot"><td colspan="2">Total <span id="tN" class="pc" style="display:inline"></span><span class="sm" id="tM"></span></td><td id="tA"></td><td id="tC"></td><td id="tT"></td><td></td></tr></tfoot>
   </table></div>
   <ul id="cbl" role="listbox" aria-label="Camere" hidden></ul>
   <div class="bar">
@@ -180,8 +186,8 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="pump" value="da" checked><span>Da</span></label>
     <label><input type="radio" name="pump" value="nu"><span>Nu</span></label>
   </div></fieldset>
-  <div class="thb" id="thsum"></div>
   <div><legend>Distribuitoare</legend><div class="lv" id="lv"></div><div id="grpbox"></div></div>
+  <div class="concl" id="concl" aria-live="polite"></div>
 </aside>
 </main>
 <section class="go"><div class="wrap">
@@ -396,8 +402,7 @@ function render(){
     return `<div class="grp"><p class="gq">Cum vrei să grupezi camerele de la <b>${esc(LVN[g.l])}</b> pe distribuitoare? ${g.man?'Gruparea e aleasă de tine.':'Mai jos e propunerea optimă; o poți schimba.'}</p>
     <div class="gl">${g.rs.map(r=>`<label class="gr"><span>${esc(r.n)}</span><span class="gm">${int(r.a)} mp · ${r.c} circ.</span>${r.c>MAXC||r.a>MAXA?'<span class="gm">împărțită automat</span>':`<select data-gi="${r.i}" aria-label="Distribuitor pentru ${esc(r.n)}">${opts(r.d)}</select>`}</label>`).join('')}</div>
     <div class="gts">${tot}</div>${g.man?`<button type="button" class="gauto" data-auto="${esc(g.l)}">Revino la propunerea optimă</button>`:''}</div>`}).join('');
-  $('thsum').innerHTML=`<b>Termostate:</b> ${r.TH} din ${r.NR} camere · <b>Servomotoare:</b> ${r.SV} din ${r.C} circuite${r.TH<r.NR?'<br><span class="pc" style="display:inline">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</span>':''}`;
-  $('tN').textContent=`(${r.NR} camere)`;$('tA').textContent=r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2})+' mp':'—';$('tC').textContent=r.C;$('tT').textContent=r.TH;$('tM').textContent=` · ${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0} mp · ${r.TH} termostate`;
+  $('concl').innerHTML=`<div class="ch">Total proiect</div><div class="cg2"><div><b>${r.NR}</b><span>camere</span></div><div><b>${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0}</b><span>mp</span></div><div><b>${r.C}</b><span>circuite</span></div><div><b>${r.N}</b><span>distribuitoare</span></div><div><b>${r.TH}</b><span>termostate</span></div><div><b>${r.SV}</b><span>servomotoare</span></div></div>`+(r.TH<r.NR?'<p class="cn">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</p>':'');
   $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' m';$('kN').textContent=r.N;
   $('kTot').textContent=ron(r.tot);$('gTot').textContent=ron(r.tot);$('tot').textContent=ron(r.tot);
   $('facts').innerHTML=[...(cliRows().length?cliRows():[['Client','—']]),['Data',today()],['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' m'],['Termostate',r.TH],['Servomotoare',r.SV],['Sistem',sysTxt()],['Distribuitoare',`${r.N} · ${modeTxt()}`]].map(([a,b])=>`<div><span>${a}: </span><b>${esc(b)}</b></div>`).join('');
