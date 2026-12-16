@@ -40,6 +40,9 @@ button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(-
 .cg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
 .cg2 div{display:flex;flex-direction:column}.cg2 b{font-size:20px;font-weight:800;line-height:1.1}.cg2 span{font-size:12px;color:var(--mute)}
 .cn{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.ctot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--gbg)}.ctot span{display:block;font-size:12px;color:var(--gtx);font-weight:600}.ctot b{font-size:22px;font-weight:800;color:var(--gtx)}
+.ctot .gobtn{background:var(--red);border-color:var(--red);color:#fff;min-height:48px;padding:8px 18px;font-size:16px}
+@media(max-width:600px){#pDate>.kpis{display:none}}
 </style>
 </head>
 <body>
@@ -402,7 +405,7 @@ function render(){
     return `<div class="grp"><p class="gq">Cum vrei să grupezi camerele de la <b>${esc(LVN[g.l])}</b> pe distribuitoare? ${g.man?'Gruparea e aleasă de tine.':'Mai jos e propunerea optimă; o poți schimba.'}</p>
     <div class="gl">${g.rs.map(r=>`<label class="gr"><span>${esc(r.n)}</span><span class="gm">${int(r.a)} mp · ${r.c} circ.</span>${r.c>MAXC||r.a>MAXA?'<span class="gm">împărțită automat</span>':`<select data-gi="${r.i}" aria-label="Distribuitor pentru ${esc(r.n)}">${opts(r.d)}</select>`}</label>`).join('')}</div>
     <div class="gts">${tot}</div>${g.man?`<button type="button" class="gauto" data-auto="${esc(g.l)}">Revino la propunerea optimă</button>`:''}</div>`}).join('');
-  $('concl').innerHTML=`<div class="ch">Total proiect</div><div class="cg2"><div><b>${r.NR}</b><span>camere</span></div><div><b>${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0}</b><span>mp</span></div><div><b>${r.C}</b><span>circuite</span></div><div><b>${r.N}</b><span>distribuitoare</span></div><div><b>${r.TH}</b><span>termostate</span></div><div><b>${r.SV}</b><span>servomotoare</span></div></div>`+(r.TH<r.NR?'<p class="cn">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</p>':'');
+  $('concl').innerHTML=`<div class="ch">Total proiect</div><div class="cg2"><div><b>${r.NR}</b><span>camere</span></div><div><b>${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0}</b><span>mp</span></div><div><b>${r.C}</b><span>circuite</span></div><div><b>${int(r.T)}</b><span>m țeavă</span></div><div><b>${r.N}</b><span>distribuitoare</span></div><div><b>${r.TH}</b><span>termostate</span></div><div><b>${r.SV}</b><span>servomotoare</span></div></div>`+(r.TH<r.NR?'<p class="cn">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</p>':'');
   $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' m';$('kN').textContent=r.N;
   $('kTot').textContent=ron(r.tot);$('gTot').textContent=ron(r.tot);$('tot').textContent=ron(r.tot);
   $('facts').innerHTML=[...(cliRows().length?cliRows():[['Client','—']]),['Data',today()],['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' m'],['Termostate',r.TH],['Servomotoare',r.SV],['Sistem',sysTxt()],['Distribuitoare',`${r.N} · ${modeTxt()}`]].map(([a,b])=>`<div><span>${a}: </span><b>${esc(b)}</b></div>`).join('');
@@ -552,6 +555,7 @@ for(const id of Object.values(CF))$(id).addEventListener('input',render);
 $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
 $('back').onclick=()=>{location.hash='date'};
 addEventListener('hashchange',route);
+$('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))location.hash='oferta'});
 $('grpbox').addEventListener('change',e=>{const t=e.target.closest('[data-gi]');if(!t)return;const i=+t.dataset.gi,l=rooms[i][0];for(const g of last.grp.filter(g=>g.l===l))for(const r of g.rs)if(!(+rooms[r.i][3]))rooms[r.i][3]=r.d;rooms[i][3]=+t.value;render()});
 $('grpbox').addEventListener('click',e=>{const b=e.target.closest('[data-auto]');if(!b)return;for(const r of rooms)if(r[0]===b.dataset.auto)r[3]='';render()});narrow.addEventListener?.('change',()=>{drawRooms();render()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(offerText());flash('Oferta a fost copiată. O poți lipi într-un e-mail sau document.')}catch(e){flash('Copierea nu e permisă aici. Selectează tabelul și copiază-l manual.')}};
