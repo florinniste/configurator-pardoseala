@@ -206,9 +206,9 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="sys" value="clasic" checked><span>Clasic, placă cu nuturi 40 mm</span></label>
     <label><input type="radio" name="sys" value="spider"><span>Spider, șapă subțire 28 mm</span></label>
   </div></fieldset>
-  <fieldset><legend>Kit distribuitor cu grup de pompare și amestec</legend><div class="seg">
-    <label><input type="radio" name="pump" value="da" checked><span>Da</span></label>
-    <label><input type="radio" name="pump" value="nu"><span>Nu</span></label>
+  <fieldset><legend>Kit distribuitor</legend><div class="seg">
+    <label><input type="radio" name="pump" value="da" checked><span>Kit distribuitor cu grup de pompare, complet echipat</span></label>
+    <label><input type="radio" name="pump" value="nu"><span>Kit distribuitor fără grup de pompare, complet echipat</span></label>
   </div></fieldset>
   <div><legend>Distribuitoare</legend><div class="lv" id="lv"></div><div id="grpbox"></div></div>
   <div class="concl" id="concl" aria-live="polite"></div>
@@ -432,9 +432,9 @@ function calc(){
 }
 
 const sysTxt=()=>opt('sys')==='clasic'?'Clasic, placă cu nuturi 40 mm':'Spider, șapă subțire 28 mm';
-const modeTxt=()=>'Kit complet echipat'+(opt('pump')==='da'?', cu grup de pompare și amestec':', fără grup de pompare');
+const modeTxt=()=>'Kit distribuitor '+(opt('pump')==='da'?'cu':'fără')+' grup de pompare, complet echipat';
 const inRooms=()=>rooms.filter(x=>num(x[2])>0).map(x=>({l:LVN[x[0]]||x[0],n:String(x[1]||'').trim()||'—',a:num(x[2]),t:x[4]!==false}));
-const inOpts=()=>[['Tip sistem',sysTxt()],['Kit distribuitor cu grup de pompare și amestec',opt('pump')==='da'?'Da':'Nu']];
+const inOpts=()=>[['Tip sistem',sysTxt()],['Kit distribuitor',modeTxt()]];
 const today=()=>new Date().toLocaleDateString('ro-RO');
 
 function render(){
