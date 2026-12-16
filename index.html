@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797449930';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797450055';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -349,6 +349,11 @@ details li.p{list-style:none;margin-inline-start:-18px}
 .pvmsg{color:#fff;margin-top:40px;font-size:16px}
 @media(max-width:600px){.pvbar{gap:8px;padding:8px 10px}.pvbar b{font-size:15px}.pvbar button{flex:1;white-space:nowrap;font-size:15px;padding:8px 10px;min-height:44px}.pvsp{flex-basis:100%;height:0}.pvpages{padding:8px}}
 details>summary{color:var(--gtx)!important;background:var(--gbg);border:1px solid color-mix(in srgb,var(--gtx) 35%,transparent);border-radius:999px;padding:2px 12px;min-height:28px;font-size:13px;list-style:none;gap:6px}details>summary::-webkit-details-marker{display:none}details>summary::before{content:'▸';font-size:11px}details[open]>summary::before{content:'▾'}details>summary:hover{filter:brightness(.96)}
+.dtb{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--gtx)!important;background:var(--gbg)!important;border:1px solid color-mix(in srgb,var(--gtx) 35%,transparent)!important;border-radius:999px!important;padding:2px 12px!important;min-height:28px!important;font-size:13px!important;font-weight:600;cursor:pointer;width:auto!important}.dtb::before{content:'▸';font-size:11px}.dtb[aria-expanded=true]::before{content:'▾'}
+.ot tr.dtr td{background:color-mix(in srgb,var(--gbg) 45%,transparent);padding:10px 16px 14px!important;border-bottom:1px solid var(--line)}.ot tr.prow-open td{border-bottom:0}
+.dtl{margin:0;padding-inline-start:18px;font-size:14px;color:var(--mute);line-height:1.55;columns:2 340px;column-gap:40px}.dtl li{break-inside:avoid}.dtl li.p{list-style:none;margin-inline-start:-18px}
+.ot tr.dtr[hidden]{display:none!important}
+@media(max-width:700px){.ot tr.dtr{display:block!important;padding:0!important;border-bottom:1px solid var(--line)}.ot tr.dtr td{display:block!important;grid-row:auto!important;grid-column:auto!important;padding:8px 4px 12px!important;border:0}.dtl{columns:1}}
 </style>
 <script>
 {
@@ -461,9 +466,9 @@ function render(){
   $('ob').innerHTML=r.gOrder.map(g=>{const gT=gTot(r.groups[g]);const sub=r.groups[g].reduce((s,[it,n])=>s+(it.p||0)*n,0);
     return `<tr class="g"><td colspan="5">${esc(g)}</td><td class="r gn">${ron(gT.n)}</td><td class="r gv">${ron(gT.v)}</td><td class="r gg">${ron(gT.t)}</td><td></td></tr>`+r.groups[g].map(([it,n])=>{const c=cat[it.c]||{};const t=c.t||[];
       return `<tr><td>${c.i?`<img class="pic" src="${esc(c.i)}" alt="" loading="lazy">`:''}</td>
-      <td><span class="pn">${esc(it.n)}</span><span class="pc">${esc(it.c)}${it.d?' · '+esc(it.d):''}</span>${t.length?`<details><summary>Date tehnice</summary><ul>${t.map(l=>/^•/.test(l)?`<li>${esc(l.replace(/^•\s*/,''))}</li>`:`<li class="p">${esc(l)}</li>`).join('')}</ul></details>`:''}</td>
+      <td><span class="pn">${esc(it.n)}</span><span class="pc">${esc(it.c)}${it.d?' · '+esc(it.d):''}</span>${t.length?`<button type="button" class="dtb" aria-expanded="false">Date tehnice</button>`:''}</td>
       <td class="q">${n}</td><td>${esc(it.u)}</td><td class="r pu">${it.p?ron(it.p/(1+VAT)):'la cerere'}</td><td class="r vn">${it.p?ron(netOf(it.p*n)):'—'}</td><td class="r tv">${it.p?ron(r2(it.p*n-netOf(it.p*n))):'—'}</td><td class="r v">${it.p?ron(it.p*n):'—'}</td>
-      <td><span class="src ${it.s||'none'}">${it.s==='site'?'site':it.s==='lista'?'listă':'la cerere'}</span></td></tr>`}).join('')}).join('')
+      <td><span class="src ${it.s||'none'}">${it.s==='site'?'site':it.s==='lista'?'listă':'la cerere'}</span></td></tr>${t.length?`<tr class="dtr" hidden><td colspan="9"><ul class="dtl">${t.map(l=>/^•/.test(l)?`<li>${esc(l.replace(/^•\s*/,''))}</li>`:`<li class="p">${esc(l)}</li>`).join('')}</ul></td></tr>`:''}`}).join('')}).join('')
     || `<tr><td colspan="7"><div class="empty">Adaugă cel puțin o cameră cu lungime și lățime.</div></td></tr>`;
   save();
 }
@@ -634,6 +639,7 @@ $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-
 $('back').onclick=()=>{location.hash='date'};
 addEventListener('hashchange',route);
 $('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))location.hash='oferta'});
+$('ob').addEventListener('click',e=>{const b=e.target.closest('.dtb');if(!b)return;const tr=b.closest('tr'),d=tr.nextElementSibling;if(!d||!d.classList.contains('dtr'))return;const o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',o);tr.classList.toggle('prow-open',o)});
 $('grpbox').addEventListener('change',e=>{const t=e.target.closest('[data-gi]');if(!t)return;const i=+t.dataset.gi,l=rooms[i][0];for(const g of last.grp.filter(g=>g.l===l))for(const r of g.rs)if(!r.sp&&!(+rooms[r.i][3]))rooms[r.i][3]=r.d;rooms[i][3]=+t.value;render()});
 $('grpbox').addEventListener('click',e=>{const b=e.target.closest('[data-auto]');if(!b)return;for(const r of rooms)if(r[0]===b.dataset.auto)r[3]='';render()});narrow.addEventListener?.('change',()=>{drawRooms();render()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(offerText());flash('Oferta a fost copiată. O poți lipi într-un e-mail sau document.')}catch(e){flash('Copierea nu e permisă aici. Selectează tabelul și copiază-l manual.')}};
