@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Configurator încălzire în pardoseală</title>
 <meta name="claude:search" content="Configurator web Giacomini și Radox pentru dimensionarea și ofertarea încălzirii în pardoseală. Pe prima pagină introduci camerele pe niveluri și opțiunile, iar pe a doua primești oferta cu poze, fișe tehnice, prețuri în lei cu TVA și export în PDF sau Excel. Antet cu logo-uri, bandă bleumarin și total în verde; seamănă cu un calculator de materiale sau un configurator de ofertă.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,10 @@ button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(-
 .scroll{overflow-x:auto}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.rooms input,.rooms select,.cg input,.gr select{font-size:15px}
+@media(max-width:600px){.rooms input,.rooms select{font-size:14px}.cg input{font-size:15px}.rooms input.num{font-size:14px}}
 </style>
 </head>
 <body>
