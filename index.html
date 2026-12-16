@@ -145,7 +145,7 @@ h2{font-size:22px;font-weight:800;margin-bottom:4px}
 .gl{display:grid;gap:4px}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) auto 80px;gap:8px;align-items:center;font-size:14px}
 .gr select{min-height:34px;padding:4px 6px}
-.gm{color:var(--mute);font-size:13px;white-space:nowrap}
+.gm{color:var(--mute);font-size:13px;white-space:nowrap}.gsp{white-space:normal;font-weight:600;color:var(--ink);padding-inline-start:6px}
 .gts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .gt{font-size:12px;font-weight:600;padding:3px 8px;border-radius:10px}
 .gt.ok{background:var(--gbg);color:var(--gtx)}.gt.bad{background:#fde8e8;color:#a32d2d}
@@ -406,13 +406,12 @@ function calc(){
       for(const p of pcs){const b=fit(bins,p);if(!b){ok=false;break}b.a+=p.a;b.c+=p.c;b.rs.push(p)}
       if(ok||k>40)break}
     const autoK=bins.filter(b=>b.rs.length).length;
-    const man=v.rs.some(r=>r.m)&&pcs.length===v.rs.length;
+    const isSp=r=>r.c>MAXC||r.a>MAXA,man=v.rs.some(r=>r.m&&!isSp(r));
     if(man){const K=Math.max(autoK,...v.rs.map(r=>r.m||0));bins=Array.from({length:K},()=>({a:0,c:0,rs:[]}));
-      for(const p of pcs){const r=v.rs.find(x=>x.i===p.i);if(r.m){const b=bins[r.m-1];b.a+=p.a;b.c+=p.c;b.rs.push(p)}}
-      for(const p of pcs){const r=v.rs.find(x=>x.i===p.i);if(r.m)continue;let b=fit(bins,p);if(!b){b={a:0,c:0,rs:[]};bins.push(b)}b.a+=p.a;b.c+=p.c;b.rs.push(p)}}
-    for(const [j,b] of bins.entries())for(const p of b.rs)p.d=j+1;
-    bins=bins.filter(b=>b.rs.length);
-    const G={l,base:D.length,a:v.a,c:v.c,autoK,man,ask:autoK>1||man,rs:v.rs.map(r=>({...r,d:pcs.find(p=>p.i===r.i)?.d||1})),K:Math.max(bins.length,...v.rs.map(r=>r.m||0))};
+      for(const p of pcs){const r=v.rs.find(x=>x.i===p.i);if(r.m&&!isSp(r)){const b=bins[r.m-1];b.a+=p.a;b.c+=p.c;b.rs.push(p)}}
+      for(const p of pcs){const r=v.rs.find(x=>x.i===p.i);if(r.m&&!isSp(r))continue;let b=fit(bins,p);if(!b){b={a:0,c:0,rs:[]};bins.push(b)}b.a+=p.a;b.c+=p.c;b.rs.push(p)}}
+    bins=bins.filter(b=>b.rs.length);for(const [j,b] of bins.entries())for(const p of b.rs)p.d=j+1;
+    const G={l,base:D.length,a:v.a,c:v.c,autoK,man,ask:autoK>1||man,rs:v.rs.map(r=>({...r,sp:isSp(r),ds:[...new Set(pcs.filter(p=>p.i===r.i).map(p=>p.d))].sort((x,y)=>x-y),d:pcs.find(p=>p.i===r.i)?.d||1})),K:bins.length,tb:bins.map(b=>({a:b.a,c:b.c}))};
     if(G.ask)grp.push(G);
     if(autoK>1)notes.push(`${LVN[l]}: ${int(v.a)} mp · ${v.c} circuite, peste limita de ${MAXA} mp sau ${MAXC} circuite pe distribuitor. Se împarte pe ${bins.length} distribuitoare. Alege gruparea camerelor la secțiunea „Distribuitoare”.`);
     bins.forEach((b,j)=>{const d={l,j:j+1,n:D.length+1,k:bins.length,a:b.a,c:b.c,sz:Math.max(2,b.c),rs:b.rs,th:b.rs.filter(p=>p.t).length,sv:b.rs.reduce((s,p)=>s+(p.t?p.c:0),0),over:b.a>MAXA+1e-9||b.c>MAXC};D.push(d);if(d.over)notes.push(`${dName(d)} depășește limita: ${int(b.a)} mp · ${b.c} circuite (max. ${MAXA} mp / ${MAXC} circuite). Mută o cameră pe alt distribuitor.`)})}
@@ -443,9 +442,9 @@ function render(){
   $('lv').innerHTML=r.D.map(d=>`<div class="dr"><div class="lvr"><span>${esc(LVN[d.l])} · D${d.n}</span><div class="t"><i class="${d.a>MAXA*.95||d.c>=MAXC?'hot':''}" style="width:${Math.min(100,d.a/MAXA*100).toFixed(1)}%"></i></div><span>${int(d.a)} mp · ${d.sz} circ.</span></div><div class="drn">${d.rs.map(p=>esc(p.n)).join(', ')}</div></div>`).join('')||'<div class="drn">Adaugă camere cu suprafață.</div>';
   const wh=r.notes.map(n=>`<div class="note" role="alert"><b>⚠ Atenție:</b> ${esc(n)}</div>`).join('');$('owarn').innerHTML=wh;
   $('warn').innerHTML=wh;$('grpbox').innerHTML=r.grp.map(g=>{const opts=n=>Array.from({length:g.K+1},(_,j)=>`<option value="${j+1}"${j+1===n?' selected':''}>${j<g.K?'D'+(g.base+j+1):'Distribuitor nou'}</option>`).join('');
-    const tot=Array.from({length:g.K},(_,j)=>{const rs=g.rs.filter(r=>r.d===j+1),a=rs.reduce((s,r)=>s+r.a,0),c=rs.reduce((s,r)=>s+r.c,0),bad=a>MAXA+1e-9||c>MAXC;return rs.length?`<span class="gt ${bad?'bad':'ok'}">D${g.base+j+1}: ${int(a)} mp · ${c} circ. ${bad?'✕ peste limită':'✓'}</span>`:''}).join('');
+    const tot=g.tb.map(({a,c},j)=>{const bad=a>MAXA+1e-9||c>MAXC;return 1?`<span class="gt ${bad?'bad':'ok'}">D${g.base+j+1}: ${int(a)} mp · ${c} circ. ${bad?'✕ peste limită':'✓'}</span>`:''}).join('');
     return `<div class="grp"><p class="gq">Cum vrei să grupezi camerele de la <b>${esc(LVN[g.l])}</b> pe distribuitoare? ${g.man?'Gruparea e aleasă de tine.':'Mai jos e propunerea optimă; o poți schimba.'}</p>
-    <div class="gl">${g.rs.map(r=>`<label class="gr"><span>${esc(r.n)}</span><span class="gm">${int(r.a)} mp · ${r.c} circ.</span>${r.c>MAXC||r.a>MAXA?'<span class="gm">împărțită automat</span>':`<select data-gi="${r.i}" aria-label="Distribuitor pentru ${esc(r.n)}">${opts(r.d)}</select>`}</label>`).join('')}</div>
+    <div class="gl">${g.rs.map(r=>`<label class="gr"><span>${esc(r.n)}</span><span class="gm">${int(r.a)} mp · ${r.c} circ.</span>${r.sp?`<span class="gm gsp">pe ${r.ds.map(x=>'D'+(g.base+x)).join(', ')}</span>`:`<select data-gi="${r.i}" aria-label="Distribuitor pentru ${esc(r.n)}">${opts(r.d)}</select>`}</label>`).join('')}</div>
     <div class="gts">${tot}</div>${g.man?`<button type="button" class="gauto" data-auto="${esc(g.l)}">Revino la propunerea optimă</button>`:''}</div>`}).join('');
   $('concl').innerHTML=`<div class="ch">Total proiect</div><div class="cg2"><div><b>${r.NR}</b><span>camere</span></div><div><b>${r.A?r.A.toLocaleString('ro-RO',{maximumFractionDigits:2}):0}</b><span>mp</span></div><div><b>${r.C}</b><span>circuite</span></div><div><b>${int(r.T)}</b><span>ml țeavă</span></div><div><b>${r.N}</b><span>distribuitoare</span></div><div><b>${r.TH}</b><span>termostate</span></div><div><b>${r.SV}</b><span>servomotoare</span></div></div>`+(r.TH<r.NR?'<p class="cn">Camerele fără termostat nu primesc servomotoare; circuitele lor rămân deschise (reglaj manual).</p>':'');
   {const ir=inRooms();$('inp').innerHTML=`<div class="io">${inOpts().map(([a,b])=>`<div><span>${esc(a)}:</span><b>${esc(b)}</b></div>`).join('')}</div><table class="rt"><thead><tr><th>Nivel</th><th>Cameră</th><th class="n">Suprafață</th><th class="n">Termostat</th></tr></thead><tbody>${ir.map(x=>`<tr><td>${esc(x.l)}</td><td>${esc(x.n)}</td><td class="n">${esc(mp(x.a))}</td><td class="n">${x.t?'da':'nu'}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total ${ir.length} camere</td><td class="n">${esc(mp(r.A))}</td><td class="n">${ir.filter(x=>x.t).length}</td></tr></tfoot></table>`}
@@ -631,7 +630,7 @@ $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-
 $('back').onclick=()=>{location.hash='date'};
 addEventListener('hashchange',route);
 $('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))location.hash='oferta'});
-$('grpbox').addEventListener('change',e=>{const t=e.target.closest('[data-gi]');if(!t)return;const i=+t.dataset.gi,l=rooms[i][0];for(const g of last.grp.filter(g=>g.l===l))for(const r of g.rs)if(!(+rooms[r.i][3]))rooms[r.i][3]=r.d;rooms[i][3]=+t.value;render()});
+$('grpbox').addEventListener('change',e=>{const t=e.target.closest('[data-gi]');if(!t)return;const i=+t.dataset.gi,l=rooms[i][0];for(const g of last.grp.filter(g=>g.l===l))for(const r of g.rs)if(!r.sp&&!(+rooms[r.i][3]))rooms[r.i][3]=r.d;rooms[i][3]=+t.value;render()});
 $('grpbox').addEventListener('click',e=>{const b=e.target.closest('[data-auto]');if(!b)return;for(const r of rooms)if(r[0]===b.dataset.auto)r[3]='';render()});narrow.addEventListener?.('change',()=>{drawRooms();render()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(offerText());flash('Oferta a fost copiată. O poți lipi într-un e-mail sau document.')}catch(e){flash('Copierea nu e permisă aici. Selectează tabelul și copiază-l manual.')}};
 $('pdf').onclick=previewPDF;$('pvclose').onclick=closePV;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)closePV()});
