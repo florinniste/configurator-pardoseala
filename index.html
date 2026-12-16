@@ -89,7 +89,8 @@ h2{font-size:22px;font-weight:800;margin-bottom:4px}
 
 .rooms .x{min-height:40px;width:40px;padding:0;border:0;color:var(--mute);font-size:20px}
 .rooms .x:hover{color:var(--red)}
-@media(max-width:600px){.rooms thead{display:none}.rooms tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px;grid-template-areas:"l n x" "a i i";gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.rooms td{border:0;padding:0}.rooms td:nth-child(1){grid-area:l}.rooms td:nth-child(2){grid-area:n}.rooms td:nth-child(3){grid-area:a}.rooms td:nth-child(4){grid-area:i;align-self:center;text-align:start;font-size:13px}.rooms td:nth-child(4):not(:empty)::after{content:" circuite"}.rooms td:nth-child(5){grid-area:x}.rooms input.num{width:100%}.rooms select,.rooms input.nm{min-width:0}}
+.sm{display:none}
+@media(max-width:600px){.rooms{table-layout:fixed;width:100%}.rooms th{font-size:12px;padding:4px 3px}.rooms th:nth-child(1){width:90px}.rooms th:nth-child(3){width:60px;text-align:center}.rooms th:nth-child(4){width:30px;text-align:center}.rooms th:nth-child(5){width:30px}.rooms td{padding:4px 3px}.rooms select{min-width:0;width:100%;-webkit-appearance:none;appearance:none;padding:6px 18px 6px 7px;background:var(--inp) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235b6472'/%3E%3C/svg%3E") no-repeat right 6px center;text-overflow:ellipsis}.rooms input.nm{min-width:0;padding:6px 24px 6px 7px;text-overflow:ellipsis}.rooms .cbb{width:24px;font-size:13px}.rooms input.num{width:100%;padding:6px 2px}.rooms td.n{text-align:center;font-size:15px;padding-inline:0}.rooms .x{width:30px;min-height:40px}.lg{display:none}.sm{display:inline}main .bar{flex-wrap:nowrap;gap:6px}main .bar button{flex:1 1 auto;padding:6px 8px;font-size:14px;white-space:nowrap}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .lv{margin-top:18px;display:grid;gap:6px}
 .lvr{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
@@ -130,15 +131,15 @@ legend{font-weight:700;margin-bottom:8px}
   <h2>Camerele</h2>
   <p class="sub">Introdu suprafața fiecărei camere, în mp. Un circuit acoperă cel mult 9 mp, adică circa 90 m de țeavă. Un nivel peste 90 mp sau peste 12 circuite se împarte pe mai multe distribuitoare.</p>
   <div class="scroll"><table class="rooms" id="rooms">
-    <thead><tr><th>Nivel</th><th>Cameră</th><th>Suprafață (mp)</th><th style="text-align:end" title="Un circuit acoperă cel mult 9 mp (circa 90 m de țeavă)">Circuite (buc)</th><th></th></tr></thead>
+    <thead><tr><th>Nivel</th><th>Cameră</th><th><span class="lg">Suprafață (mp)</span><span class="sm">mp</span></th><th style="text-align:end" title="Un circuit acoperă cel mult 9 mp (circa 90 m de țeavă)"><span class="lg">Circuite (buc)</span><span class="sm">Circ.</span></th><th></th></tr></thead>
     <tbody id="rb"></tbody>
   </table></div>
   <ul id="cbl" role="listbox" aria-label="Camere" hidden></ul>
   <div class="bar">
-    <button class="prim" id="add" type="button">Adaugă cameră</button>
+    <button class="prim" id="add" type="button"><span class="lg">Adaugă cameră</span><span class="sm">+ Cameră</span></button>
     <button id="undo" type="button" hidden>Anulează ștergerea</button>
-    <button id="demo" type="button">Încarcă exemplu</button>
-    <button id="clr" type="button">Golește lista</button>
+    <button id="demo" type="button"><span class="lg">Încarcă exemplu</span><span class="sm">Exemplu</span></button>
+    <button id="clr" type="button"><span class="lg">Golește lista</span><span class="sm">Golește</span></button>
   </div>
   <div id="warn"></div>
 </section>
@@ -263,6 +264,8 @@ details li.p{list-style:none;margin-inline-start:-18px}
 const LIB={pdf:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/pdfmake.min.js',fonts:'https://cdn.jsdelivr.net/npm/pdfmake@0.2.10/build/vfs_fonts.js',xls:'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'};
 const LV=['demisol_1','demisol_2','parter_1','parter_2','etaj 1_1','etaj 1_2','etaj 2_1','etaj 2_2','mansarda_1','mansarda_2'];
 const LVN={'demisol_1':'Demisol 1','demisol_2':'Demisol 2','parter_1':'Parter 1','parter_2':'Parter 2','etaj 1_1':'Etaj 1 · 1','etaj 1_2':'Etaj 1 · 2','etaj 2_1':'Etaj 2 · 1','etaj 2_2':'Etaj 2 · 2','mansarda_1':'Mansardă 1','mansarda_2':'Mansardă 2'};
+const LVS={'demisol_1':'Dem. 1','demisol_2':'Dem. 2','parter_1':'Parter 1','parter_2':'Parter 2','etaj 1_1':'Etaj 1.1','etaj 1_2':'Etaj 1.2','etaj 2_1':'Etaj 2.1','etaj 2_2':'Etaj 2.2','mansarda_1':'Mans. 1','mansarda_2':'Mans. 2'};
+const narrow=matchMedia('(max-width:600px)');
 const DEMO=[['parter_1','Hol',6],['parter_1','Baie',4.6],['parter_1','Living',28],['parter_1','Bucătărie',20],['etaj 1_1','Hol',10],['etaj 1_1','Dormitor matrimonial',30],['etaj 1_1','Dormitor',20],['etaj 1_1','Cameră copii',20],['etaj 1_1','Baie',8.75]];
 const K='radox-pardoseala-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -283,7 +286,7 @@ function save(){try{localStorage.setItem(K,JSON.stringify({rooms,cl:CL(),sys:opt
 function drawRooms(){
   if(typeof cbClose==='function')try{cbClose()}catch(e){}
   $('rb').innerHTML=rooms.map((r,i)=>`<tr>
-  <td><select data-i="${i}" data-k="0" aria-label="Nivel">${LV.map(l=>`<option value="${l}"${l===r[0]?' selected':''}>${LVN[l]}</option>`).join('')}</select></td>
+  <td><select data-i="${i}" data-k="0" aria-label="Nivel">${LV.map(l=>`<option value="${l}"${l===r[0]?' selected':''}>${(narrow.matches?LVS:LVN)[l]}</option>`).join('')}</select></td>
   <td><div class="cb"><input class="nm" data-i="${i}" data-k="1" value="${esc(r[1])}" placeholder="Alege sau scrie" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cbl" aria-label="Cameră"><button class="cbb" type="button" data-cb="${i}" tabindex="-1" aria-label="Arată lista de camere">▾</button></div></td>
   <td><input class="num" data-i="${i}" data-k="2" inputmode="decimal" value="${esc(r[2])}" placeholder="mp" aria-label="Suprafață (mp)"></td>
   <td class="n" id="c${i}"></td>
@@ -466,7 +469,7 @@ document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('ch
 for(const id of Object.values(CF))$(id).addEventListener('input',render);
 $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
 $('back').onclick=()=>{location.hash='date'};
-addEventListener('hashchange',route);
+addEventListener('hashchange',route);narrow.addEventListener?.('change',()=>{drawRooms();render()});
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(offerText());flash('Oferta a fost copiată. O poți lipi într-un e-mail sau document.')}catch(e){flash('Copierea nu e permisă aici. Selectează tabelul și copiază-l manual.')}};
 $('pdf').onclick=()=>exportFile('pdf');$('xls').onclick=()=>exportFile('xls');
 
