@@ -264,7 +264,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
 .fine{font-size:13px;color:var(--mute);margin-top:14px;max-width:80ch}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
 #msg{font-size:14px;color:var(--gtx);min-height:1.4em;margin:8px 0 0}
-@media(max-width:700px){.ot thead{display:none}.ot tr:not(.g){display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.ot tr:not(.g) td{border:0;padding:0}.ot tr:not(.g) td:first-child{grid-row:1/span 12;grid-column:1}.ot tr:not(.g) td:not(:first-child){grid-column:2}.ot tr.g td:nth-child(2){display:none}.ot td.v{border-top:1px dashed var(--line)!important;padding-top:3px!important}.ot td.q::before{content:"Cantitate: ";color:var(--mute)}.ot td.pu::before{content:"Preț unitar fără TVA: ";color:var(--mute)}.ot td.vn::before{content:"Valoare fără TVA: ";color:var(--mute)}.ot td.tv::before{content:"TVA 21%: ";color:var(--mute)}.ot td.v::before{content:"Valoare cu TVA: ";color:var(--mute);font-weight:400}.ot td.v{font-weight:700}.ot td.r{text-align:start}.ot tr.g{display:flex;justify-content:space-between;background:var(--soft)}.ot tr.g td:empty{display:none}}
+@media(max-width:700px){.ot thead{display:none}.ot tr:not(.g){display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.ot tr:not(.g) td{border:0;padding:0}.ot tr:not(.g) td:first-child{grid-row:1/span 12;grid-column:1}.ot tr:not(.g) td:not(:first-child){grid-column:2}.ot td.v{border-top:1px dashed var(--line)!important;padding-top:3px!important}.ot td.q::before{content:"Cantitate: ";color:var(--mute)}.ot td.pu::before{content:"Preț unitar fără TVA: ";color:var(--mute)}.ot td.vn::before{content:"Valoare fără TVA: ";color:var(--mute)}.ot td.tv::before{content:"TVA 21%: ";color:var(--mute)}.ot td.v::before{content:"Valoare cu TVA: ";color:var(--mute);font-weight:400}.ot td.v{font-weight:700}.ot td.r{text-align:start}.ot tr.g{display:grid;grid-template-columns:1fr;gap:2px;background:var(--soft);padding:10px 8px}.ot tr.g td{padding:0!important;background:none}.ot tr.g td:empty{display:none}.ot tr.g td.gn,.ot tr.g td.gv,.ot tr.g td.gg{display:flex;justify-content:space-between;font-weight:400}.ot tr.g td.gg{font-weight:700}.ot tr.g td.gn::before{content:"Total fără TVA";color:var(--mute)}.ot tr.g td.gv::before{content:"TVA 21%";color:var(--mute)}.ot tr.g td.gg::before{content:"Total cu TVA"}}
 </style>
 <section class="ohd"><div class="wrap">
   <div class="acts">
@@ -352,7 +352,7 @@ const LV=['demisol','parter','etaj 1','etaj 2','etaj 3','mansarda'];
 const LVMIG=v=>LV.includes(v)?v:(String(v).replace(/_\d$/,'').trim()||'parter');
 const MAXA=90,MAXC=12,VAT=0.21;
 const r2=x=>Math.round(x*100)/100;
-const netOf=g=>r2(g/(1+VAT));
+const netOf=g=>r2(g/(1+VAT));const gTot=lst=>{let n=0,t=0;for(const [it,q] of lst)if(it.p){n+=netOf(it.p*q);t+=it.p*q}n=r2(n);t=r2(t);return{n,v:r2(t-n),t}};
 const dName=d=>`${LVN[d.l]} · Distribuitor ${d.j}`;
 const dKit=d=>`KIT-R553FZY${String(40+d.sz).padStart(3,'0')}${document.querySelector('input[name=pump]:checked').value==='da'?'-P':''}`;
 const dCas=d=>d.sz<=6?'R500Y223':d.sz<=10?'R500Y224':'R500Y225';
@@ -451,8 +451,8 @@ function render(){
   $('facts').innerHTML=fb('Date client',[...(cliRows().length?cliRows():[['Client','—']]),['Data ofertei',today()]])+fb('Date proiect',[['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' m'],['Termostate',r.TH],['Servomotoare',r.SV],['Sistem',sysTxt()],['Distribuitoare',`${r.N} · ${modeTxt()}`]]);
   const prod=(c,q)=>{const it=meta.items.find(x=>x.c===c)||{n:c},im=cat[c]?.i;return `<div class="dp">${im?`<img class="dpi" src="${esc(im)}" alt="">`:''}<div><span class="pn">${esc(it.n)}</span><span class="pc">${esc(c)}</span></div><b class="dq">${q} ${esc(it.u||'buc')}</b></div>`};
   $('db').innerHTML=r.D.map(d=>`<tr><td><b>${esc(dName(d))}</b></td><td><table class="rt"><thead><tr><th>Cameră</th><th>Termostat</th><th>Circuite</th><th>Suprafață</th></tr></thead><tbody>${d.rs.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.t?'da':'—'}</td><td>${p.c}</td><td>${esc(mp(p.a))}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total distribuitor</td><td>${d.th}</td><td>${d.c}${d.sz>d.c?` <span class="pc" style="display:inline">(kit ${d.sz})</span>`:''}</td><td>${esc(mp(d.a))}</td></tr></tfoot></table></td><td>${dEq(d).map(([c,q])=>prod(c,q)).join('')}</td></tr>`).join('')||'<tr><td colspan="5" class="pc">—</td></tr>';
-  $('ob').innerHTML=r.gOrder.map(g=>{const sub=r.groups[g].reduce((s,[it,n])=>s+(it.p||0)*n,0);
-    return `<tr class="g"><td colspan="5">${esc(g)}</td><td class="r">${ron(r.groups[g].reduce((a,[it,n])=>a+(it.p?netOf(it.p*n):0),0))}</td><td></td><td class="r">${ron(sub)}</td><td></td></tr>`+r.groups[g].map(([it,n])=>{const c=cat[it.c]||{};const t=c.t||[];
+  $('ob').innerHTML=r.gOrder.map(g=>{const gT=gTot(r.groups[g]);const sub=r.groups[g].reduce((s,[it,n])=>s+(it.p||0)*n,0);
+    return `<tr class="g"><td colspan="5">${esc(g)}</td><td class="r gn">${ron(gT.n)}</td><td class="r gv">${ron(gT.v)}</td><td class="r gg">${ron(gT.t)}</td><td></td></tr>`+r.groups[g].map(([it,n])=>{const c=cat[it.c]||{};const t=c.t||[];
       return `<tr><td>${c.i?`<img class="pic" src="${esc(c.i)}" alt="" loading="lazy">`:''}</td>
       <td><span class="pn">${esc(it.n)}</span><span class="pc">${esc(it.c)}${it.d?' · '+esc(it.d):''}</span>${t.length?`<details><summary>Date tehnice</summary><ul>${t.map(l=>/^•/.test(l)?`<li>${esc(l.replace(/^•\s*/,''))}</li>`:`<li class="p">${esc(l)}</li>`).join('')}</ul></details>`:''}</td>
       <td class="q">${n}</td><td>${esc(it.u)}</td><td class="r pu">${it.p?ron(it.p/(1+VAT)):'la cerere'}</td><td class="r vn">${it.p?ron(netOf(it.p*n)):'—'}</td><td class="r tv">${it.p?ron(r2(it.p*n-netOf(it.p*n))):'—'}</td><td class="r v">${it.p?ron(it.p*n):'—'}</td>
@@ -474,7 +474,7 @@ function offerText(){
   for(const [a,b] of cliRows())L.push(`${a}: ${b}`);
   L.push(`Data: ${today()} · Suprafață ${mp(r.A)} · ${r.C} circuite · ${int(r.T)} m țeavă · ${r.TH} termostate`);
   L.push(`Sistem: ${sysTxt()} · Distribuitoare: ${modeTxt()}`);L.push('','REPARTIZARE PE DISTRIBUITOARE');for(const d of r.D){L.push(`  ${dName(d)} · `+dEq(d).map(([c,q])=>`${q}× ${c}`).join(' · '));for(const p of d.rs)L.push(`    - ${p.n}: ${p.c} circ. · ${mp(p.a)}${p.t?' · termostat':''}`);L.push(`    Total distribuitor: ${d.c} circ. · ${mp(d.a)} · ${d.th} termostate · ${d.sv} servomotoare`)}L.push('');
-  for(const g of r.gOrder){L.push(g.toUpperCase());for(const [it,n] of r.groups[g])L.push(`  ${it.c}  ${it.n}  —  ${n} ${it.u} × ${it.p?ron(it.p):'la cerere'} = ${it.p?ron(it.p*n):'la cerere'}`);L.push('')}
+  for(const g of r.gOrder){L.push(g.toUpperCase());for(const [it,n] of r.groups[g])L.push(`  ${it.c}  ${it.n}  —  ${n} ${it.u} × ${it.p?ron(it.p):'la cerere'} = ${it.p?ron(it.p*n):'la cerere'}`);{const t=gTot(r.groups[g]);L.push(`  Subtotal ${g}: fără TVA ${ron(t.n)} · TVA 21% ${ron(t.v)} · cu TVA ${ron(t.t)}`)}L.push('')}
   L.push('Total fără TVA: '+ron(r.totN),'TVA 21%: '+ron(r.totV),'TOTAL CU TVA: '+ron(r.tot),'Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj.');
   return L.join('\n');
 }
@@ -486,7 +486,7 @@ async function makePDF(){
   const pics={};for(const g of r.gOrder)for(const [it] of r.groups[g]){const c=cat[it.c];if(c?.i&&!pics[c.i])pics[c.i]=await dataURL(c.i)}
   const NAVY='#1f2a37',body=[[{text:'Foto',style:'th'},{text:'Produs',style:'th'},{text:'Cant.',style:'th',alignment:'center'},{text:'UM',style:'th'},{text:'Preț unitar fără TVA',style:'th',alignment:'right'},{text:'Valoare fără TVA',style:'th',alignment:'right'},{text:'TVA 21%',style:'th',alignment:'right'},{text:'Valoare cu TVA',style:'th',alignment:'right'}]];
   for(const g of r.gOrder){const sub=r.groups[g].reduce((s,[it,n])=>s+(it.p||0)*n,0);
-    body.push([{text:g,colSpan:7,bold:true,fillColor:'#eef2f6'},{},{},{},{},{},{},{text:ron(sub),bold:true,alignment:'right',fillColor:'#eef2f6'}]);
+    const gT=gTot(r.groups[g]),gf={fillColor:'#eef2f6',alignment:'right',fontSize:8};body.push([{text:g,colSpan:5,bold:true,fillColor:'#eef2f6'},{},{},{},{},{text:ron(gT.n),...gf},{text:ron(gT.v),...gf},{text:ron(gT.t),bold:true,...gf}]);
     for(const [it,n] of r.groups[g]){const c=cat[it.c]||{};
       body.push([c.i?{image:pics[c.i],fit:[38,38]}:'',{stack:[{text:it.n,bold:true},{text:it.c+(it.d?' · '+it.d:''),color:'#5b6472',fontSize:7.5,margin:[0,0,0,2]},...(c.t||[]).map(l=>/^•/.test(l)?{text:'•  '+l.replace(/^•\s*/,''),fontSize:7.5,color:'#3d4652',margin:[5,0,0,0]}:{text:l,fontSize:7.5,color:'#3d4652'})]},{text:String(n),alignment:'center'},it.u||'',{text:it.p?ron(it.p/(1+VAT)):'la cerere',alignment:'right'},{text:it.p?ron(netOf(it.p*n)):'—',alignment:'right'},{text:it.p?ron(r2(it.p*n-netOf(it.p*n))):'—',alignment:'right'},{text:it.p?ron(it.p*n):'—',alignment:'right',bold:true}])}}
   const dd={pageSize:'A4',pageMargins:[36,70,36,46],defaultStyle:{font:'Roboto',fontSize:9,color:'#1d232b'},
