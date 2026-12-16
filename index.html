@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797450342';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797450377';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -290,7 +290,6 @@ details li.p{list-style:none;margin-inline-start:-18px}
     <tbody id="ob"></tbody>
   </table></div>
   <div class="sum"><div><table class="tt"><tr><td>Total fără TVA</td><td id="totN">0 lei</td></tr><tr><td>TVA 21%</td><td id="totV">0 lei</td></tr></table><span>Total cu TVA</span><b id="tot">0 lei</b></div></div>
-  <p class="fine">Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj. Banda perimetrală este estimată din suprafața camerelor.</p>
 </div></section>
 </div>
 
@@ -491,7 +490,7 @@ function offerText(){
   L.push(`Data: ${today()} · Suprafață ${mp(r.A)} · ${r.C} circuite · ${int(r.T)} ml țeavă · ${r.TH} termostate`);
   L.push(`Sistem: ${sysTxt()} · Distribuitoare: ${modeTxt()}`);L.push('','DATE INTRODUSE');for(const [a,b] of inOpts())L.push(`  ${a}: ${b}`);for(const x of inRooms())L.push(`  ${x.l} · ${x.n}: ${mp(x.a)}${x.t?' · termostat':''}`);L.push('','REPARTIZARE PE DISTRIBUITOARE');L.push('  Un circuit acoperă cel mult 9 mp (circa 100 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; camerele mai mari se împart pe mai multe distribuitoare.');for(const d of r.D){L.push(`  ${dName(d)} · `+dEq(d).map(([c,q])=>`${q}× ${c}`).join(' · '));for(const p of d.rs)L.push(`    - ${p.n}: ${p.c} circ. · ${mp(p.a)}${p.t?' · termostat':''}`);L.push(`    Total distribuitor: ${d.c} circ. · ${mp(d.a)} · ${d.th} termostate · ${d.sv} servomotoare`)}L.push('');
   for(const g of r.gOrder){L.push(g.toUpperCase());for(const [it,n] of r.groups[g])L.push(`  ${it.c}  ${it.n}  —  ${n} ${it.u} × ${it.p?ron(it.p):'la cerere'} = ${it.p?ron(it.p*n):'la cerere'}`);{const t=gTot(r.groups[g]);L.push(`  Subtotal ${g}: fără TVA ${ron(t.n)} · TVA 21% ${ron(t.v)} · cu TVA ${ron(t.t)}`)}L.push('')}
-  L.push('Total fără TVA: '+ron(r.totN),'TVA 21%: '+ron(r.totV),'TOTAL CU TVA: '+ron(r.tot),'Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj.');
+  L.push('Total fără TVA: '+ron(r.totN),'TVA 21%: '+ron(r.totV),'TOTAL CU TVA: '+ron(r.tot));
   return L.join('\n');
 }
 
@@ -507,7 +506,7 @@ async function makePDF(){
       body.push([c.i?{image:pics[c.i],fit:[38,38]}:'',{stack:[{text:it.n,bold:true},{text:it.c+(it.d?' · '+it.d:''),color:'#5b6472',fontSize:7.5,margin:[0,0,0,2]},...(c.t||[]).map(l=>/^•/.test(l)?{text:'•  '+l.replace(/^•\s*/,''),fontSize:7.5,color:'#3d4652',margin:[5,0,0,0]}:{text:l,fontSize:7.5,color:'#3d4652'})]},{text:String(n),alignment:'center'},it.u||'',{text:it.p?ron(it.p/(1+VAT)):'la cerere',alignment:'right'},{text:it.p?ron(netOf(it.p*n)):'—',alignment:'right'},{text:it.p?ron(r2(it.p*n-netOf(it.p*n))):'—',alignment:'right'},{text:it.p?ron(it.p*n):'—',alignment:'right',bold:true}])}}
   const dd={pageSize:'A4',pageMargins:[36,70,36,46],defaultStyle:{font:'Roboto',fontSize:9,color:'#1d232b'},
     header:{margin:[36,20,36,0],columns:[{image:G,width:120},{text:'',width:'*'},{image:R,width:105,margin:[0,4,0,0]}]},
-    footer:(p,n)=>({margin:[36,14,36,0],columns:[{text:'Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj.',fontSize:7.5,color:'#5b6472'},{text:`Pagina ${p} din ${n}`,alignment:'right',fontSize:7.5,color:'#5b6472'}]}),
+    footer:(p,n)=>({margin:[36,14,36,0],columns:[{text:''},{text:`Pagina ${p} din ${n}`,alignment:'right',fontSize:7.5,color:'#5b6472'}]}),
     content:[
       {canvas:[{type:'rect',x:0,y:0,w:523,h:44,color:NAVY}]},
       {text:'Ofertă încălzire în pardoseală',color:'#fff',fontSize:18,bold:true,margin:[12,-35,0,0]},
@@ -570,7 +569,6 @@ async function makeXLS(){
   const tr=ws.getRow(rn);ws.mergeCells(rn,6,rn,8);tr.getCell(6).value='TOTAL CU TVA (lei)';tr.getCell(9).value={formula:sumOf('I'),result:r.tot};
   for(const i of[6,7,8,9]){const cc=tr.getCell(i);cc.fill={type:'pattern',pattern:'solid',fgColor:{argb:gbg}};cc.font={name:'Arial',size:12,bold:true,color:{argb:green}};cc.alignment={horizontal:'right',vertical:'middle'}}
   tr.getCell(9).numFmt='#,##0.00';tr.height=26;
-  ws.getCell(`A${rn+2}`).value='Prețuri informative, în lei cu TVA. Vânzarea se face la unitate de ambalaj.';ws.getCell(`A${rn+2}`).font={...font,size:9,italic:true,color:{argb:'FF5B6472'}};
   const buf=await wb.xlsx.writeBuffer();
   return new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
