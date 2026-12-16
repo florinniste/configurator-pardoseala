@@ -48,6 +48,13 @@ button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(-
 .logos{position:sticky;top:0;z-index:40;box-shadow:0 1px 0 rgba(0,0,0,.06)}
 html{scroll-padding-top:70px}
 </style>
+<style>
+.ohd .wrap{flex-direction:column;align-items:flex-start!important}.ohd .acts{align-self:flex-start;justify-content:flex-start}
+#back{border-color:var(--navy);color:var(--navy);font-weight:700}
+:root[data-theme=dark] #back{color:var(--ink);border-color:var(--line)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #back{color:var(--ink);border-color:var(--line)}}
+@media(max-width:600px){.acts{width:100%}.acts button{flex:1 1 auto}#back{flex-basis:100%}}
+</style>
 </head>
 <body>
 
@@ -249,13 +256,13 @@ details li.p{list-style:none;margin-inline-start:-18px}
 @media(max-width:700px){.ot thead{display:none}.ot tr:not(.g){display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.ot tr:not(.g) td{border:0;padding:0}.ot tr:not(.g) td:first-child{grid-row:1/span 5}.ot td.q::before{content:"Cantitate: ";color:var(--mute)}.ot td.pu::before{content:"Preț unitar: ";color:var(--mute)}.ot td.v{font-weight:700}.ot td.r{text-align:start}.ot tr.g{display:flex;justify-content:space-between;background:var(--soft)}.ot tr.g td:empty{display:none}}
 </style>
 <section class="ohd"><div class="wrap">
-  <div class="facts" id="facts"></div>
   <div class="acts">
     <button id="back" type="button">← Modifică datele</button>
     <button class="prim" id="pdf" type="button" hidden>Descarcă PDF</button>
     <button class="prim" id="xls" type="button" hidden>Descarcă Excel</button>
     <button id="copy" type="button">Copiază oferta</button>
   </div>
+  <div class="facts" id="facts"></div>
 </div></section>
 <section class="offer"><div class="wrap">
   <p id="msg" role="status"></p>
