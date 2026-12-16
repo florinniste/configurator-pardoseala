@@ -328,7 +328,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   .offer{flex:1;min-height:0;overflow:auto;padding-block:0 16px}
   .ot th{position:sticky;top:0;background:var(--bg);z-index:2}
   .ot td{padding:6px 8px}.pic{width:52px;height:52px}
-  .sum{position:sticky;bottom:0;margin-top:0;padding-top:8px;background:linear-gradient(transparent,var(--bg) 30%)}
+  .sum{margin-top:16px}
   .sum div{padding:8px 16px}.sum b{font-size:24px}
   #msg{min-height:0;margin:4px 0}
 }
@@ -506,8 +506,7 @@ async function makePDF(){
       {columns:[{width:'*',stack:[
         {text:[{text:'Suprafață: ',color:'#5b6472'},{text:mp(r.A),bold:true},{text:'    Circuite: ',color:'#5b6472'},{text:String(r.C),bold:true},{text:'    Țeavă: ',color:'#5b6472'},{text:int(r.T)+' m',bold:true},{text:'    Termostate: ',color:'#5b6472'},{text:String(r.TH),bold:true}]},
         {text:[{text:'Sistem: ',color:'#5b6472'},{text:sysTxt(),bold:true}],margin:[0,3,0,0]},
-        {text:[{text:'Distribuitoare: ',color:'#5b6472'},{text:`${r.N} · ${modeTxt()}`,bold:true}],margin:[0,3,0,0]}]},
-        {width:150,table:{widths:['*'],body:[[{stack:[{text:'Total cu TVA',fontSize:8,bold:true,color:'#0f6e56',alignment:'right'},{text:ron(r.tot),fontSize:16,bold:true,color:'#0f6e56',alignment:'right'}],fillColor:'#e8f5ef',margin:[8,6,8,6]}]]},layout:'noBorders'}]},
+        {text:[{text:'Distribuitoare: ',color:'#5b6472'},{text:`${r.N} · ${modeTxt()}`,bold:true}],margin:[0,3,0,0]}]}]},
       {text:'Date introduse',bold:true,fontSize:11,margin:[0,14,0,4]},
       {text:inOpts().flatMap(([a,b],i)=>[{text:(i?'     ':'')+a+': ',color:'#5b6472'},{text:b,bold:true}]),margin:[0,0,0,4]},
       {table:{headerRows:1,widths:[70,'*',60,50],body:[[{text:'Nivel',style:'th'},{text:'Cameră',style:'th'},{text:'Suprafață',style:'th',alignment:'right'},{text:'Termostat',style:'th',alignment:'center'}],...inRooms().map(x=>[x.l,x.n,{text:mp(x.a),alignment:'right'},{text:x.t?'da':'nu',alignment:'center'}]),[{text:`Total ${inRooms().length} camere`,bold:true,colSpan:2},{},{text:mp(r.A),bold:true,alignment:'right'},{text:String(inRooms().filter(x=>x.t).length),bold:true,alignment:'center'}]]},layout:'lightHorizontalLines'},
