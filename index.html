@@ -88,7 +88,6 @@ html{scroll-padding-top:70px}
 </div></div>
 <header class="top"><div class="wrap">
   <h1 id="h1">Configurator încălzire în pardoseală</h1>
-  <div class="stamp" id="stamp">Prețuri în lei cu TVA</div>
 </div></header>
 
 <!-- ================= PAGINA 1: DATE ================= -->
@@ -619,7 +618,6 @@ $('pvsave').onclick=async()=>{if(!pvBlob||!dl)return;try{await dl.save({filename
 
 Promise.all([fetch('prices.json').then(r=>r.json()),fetch('catalog.json').then(r=>r.json()).catch(()=>({}))]).then(([d,c])=>{meta=d;cat=c;
   const dt=new Date(d.updated+'T12:00:00').toLocaleDateString('ro-RO');
-  $('stamp').innerHTML=`Prețuri actualizate <b>${esc(dt)}</b><br>din radox.ro/magazin și lista Radox · lei cu TVA`;
   load();drawRooms();render();route();
 }).catch(e=>{console.error('INIT',e&&e.stack||e);$('ob').innerHTML='<tr><td colspan="7"><div class="empty">Lista de prețuri nu s-a putut încărca. Reîncarcă pagina.</div></td></tr>'});
 
