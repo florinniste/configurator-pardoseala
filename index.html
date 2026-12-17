@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797493579';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797493687';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -670,7 +670,6 @@ async function makeXLS(){
    put([`Total ${ir.length} camere`,'',ir.length?{formula:`SUM(D${r0}:D${rn-1})`,result:r.A}:0,ir.length?{formula:`COUNTIF(F${r0}:F${rn-1},"da")`,result:ir.filter(x=>x.t).length}:0],{...font,bold:true});
    ws.getRow(rn-1).getCell(4).numFmt='General" mp"';rn++}
   const hdr=ws.getRow(rn);['Foto','Cod','Produs','Cant.','UM',`Preț unitar fără TVA (${CURL()})`,`Valoare fără TVA (${CURL()})`,`TVA 21% (${CURL()})`,`Valoare cu TVA (${CURL()})`].forEach((h,i)=>{const c=hdr.getCell(i+1);c.value=h;c.font={...font,bold:true,color:{argb:navy}};c.alignment={vertical:'middle',wrapText:true,horizontal:i>=5&&i<=8?'right':'left'};c.border={bottom:{style:'medium',color:{argb:navy}}}});hdr.height=30;
-  ws.views=[{state:'frozen',ySplit:rn}];
   const first=rn+1,valCells=[];rn++;
   for(const g of r.gOrder){const gr=ws.getRow(rn);gr.getCell(1).value=g;ws.mergeCells(rn,1,rn,6);for(let i=1;i<=9;i++){gr.getCell(i).fill={type:'pattern',pattern:'solid',fgColor:{argb:soft}};gr.getCell(i).font={...font,bold:true}}
     const gs=rn+1,ge=rn+r.groups[g].length;for(const [col,fn] of [['G',([it,n])=>it.p?netOf(it.p*n):0],['H',([it,n])=>it.p?r2(it.p*n-netOf(it.p*n)):0],['I',([it,n])=>(it.p||0)*n]]){const cc=gr.getCell(col);cc.value={formula:`SUM(${col}${gs}:${col}${ge})`,result:r.groups[g].reduce((s,x)=>s+fn(x),0)};cc.numFmt='#,##0.00'}gr.height=20;rn++;
