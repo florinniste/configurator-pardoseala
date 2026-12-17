@@ -1,3 +1,25 @@
-{"docs":[
- {"t":"Pliant – Sistem complet de încălzire în pardoseală Giacomini","d":"Componentele sistemului: casetă, kit distribuitor cu/fără grup de amestec, termostat, modul de comandă, servomotoare, țeavă, placă cu nuturi, bandă perimetrală, aditiv, bride. Ianuarie 2025.","f":"docs/Pliant-incalzire-in-pardoseala-Giacomini.pdf","i":"docs/pliant-thumb.jpg","g":"Încălzire în pardoseală"}
-]}
+{
+ "docs": [
+  {
+   "t": "Pliant – Sistem complet de încălzire în pardoseală Giacomini",
+   "d": "Componentele sistemului: casetă, kit distribuitor cu/fără grup de amestec, termostat, modul de comandă, servomotoare, țeavă, placă cu nuturi, bandă perimetrală, aditiv, bride. Ianuarie 2025.",
+   "f": "docs/Pliant-incalzire-in-pardoseala-Giacomini.pdf",
+   "i": "docs/pliant-thumb.jpg",
+   "g": "Încălzire în pardoseală"
+  },
+  {
+   "t": "Pliant – Kit distribuitor inox FLUX AA",
+   "d": "Set distribuitor FLX-D din oțel inoxidabil SS304, 4–14 circuite, cu debitmetre și robineți termostatici; grup de amestec FLX-G25-6-130; dimensiuni și componente.",
+   "f": "docs/Pliant-FLUX-AA-kit-distribuitor.pdf",
+   "i": "docs/flux-kit-thumb.jpg",
+   "g": "Distribuitoare inox FLUX AA"
+  },
+  {
+   "t": "Pliant – Casetă distribuitor FLUX AA",
+   "d": "Casete FLX-C 600 / 800 / 1000 / 1200 mm pentru montajul distribuitorului; caseta recomandată pe număr de circuite, cu și fără grup de amestec.",
+   "f": "docs/Pliant-FLUX-AA-caseta-distribuitor.pdf",
+   "i": "docs/flux-caseta-thumb.jpg",
+   "g": "Distribuitoare inox FLUX AA"
+  }
+ ]
+}
