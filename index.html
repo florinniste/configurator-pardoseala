@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797491469';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797491498';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -459,7 +459,7 @@ const K='radox-pardoseala-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CUR='RON',BNR=0,BNRD='',ITEMS=[];const curTxt=()=>KF()?`1 EUR = ${KF().toLocaleString('ro-RO',{minimumFractionDigits:4})} lei (curs BNR ${BNR.toLocaleString('ro-RO',{minimumFractionDigits:4})}${BNRD?' din '+new Date(BNRD+'T12:00:00').toLocaleDateString('ro-RO'):''} + 1%)`:'—';const KF=()=>Math.round(BNR*1.01*10000)/10000;const CURL=()=>CUR==='EUR'?'EUR':'lei';
 const ron=v=>v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+(CUR==='EUR'?' EUR':' lei');
-async function loadList(){try{await loadJS(LIB.xls);const b=await (await fetch('lista-preturi.xlsx',{cache:'no-store'})).arrayBuffer();const wb=new ExcelJS.Workbook();await wb.xlsx.load(b);const ws=wb.worksheets[0],m={};ws.eachRow((row,n)=>{if(n<5)return;const c=String(row.getCell(1).value||'').trim(),pv=row.getCell(4).value,q=row.getCell(6).value;const pr=typeof pv==='object'&&pv?pv.result:pv;if(c&&typeof pr==='number'&&pr>0)m[c]=pr*(typeof q==='number'&&q>0?q:1)});return m}catch(e){console.error('LISTA',e);return null}}
+async function loadList(){try{await loadJS(LIB.xls);const b=await (await fetch('lista-preturi.xlsx',{cache:'no-store'})).arrayBuffer();const wb=new ExcelJS.Workbook();await wb.xlsx.load(b);const ws=wb.worksheets[0],m={};ws.eachRow((row,n)=>{if(n<5)return;const c=String(row.getCell(1).value||'').trim(),pv=row.getCell(4).value,q=row.getCell(6).value;const pr=typeof pv==='object'&&pv?pv.result:pv;if(c&&typeof pr==='number'&&pr>0)m[c]=pr*(typeof q==='number'&&q>0?q:1)});return m}catch(e){try{return await (await fetch('lista-preturi.json',{cache:'no-store'})).json()}catch(e2){console.error('LISTA',e,e2);return null}}}
 function reprice(){CUR=opt('cur');const k=KF();ITEMS=meta.items.map(i=>{let p=i.p;if(i.e!=null){const net=CUR==='EUR'?Math.round(i.e*100)/100:(k?Math.round(i.e*k*100)/100:0);p=net?Math.round(net*(1+VAT)*100)/100:null}else if(p&&CUR==='EUR')p=k?Math.round(p/k*100)/100:null;return{...i,p}});$('rk').textContent=k?k.toLocaleString('ro-RO',{minimumFractionDigits:4}):'—'}
 const int=v=>Math.round(v).toLocaleString('ro-RO');
 const mp=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:1})+' mp';
