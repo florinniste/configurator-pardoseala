@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797493440';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797493579';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -675,7 +675,7 @@ async function makeXLS(){
   for(const g of r.gOrder){const gr=ws.getRow(rn);gr.getCell(1).value=g;ws.mergeCells(rn,1,rn,6);for(let i=1;i<=9;i++){gr.getCell(i).fill={type:'pattern',pattern:'solid',fgColor:{argb:soft}};gr.getCell(i).font={...font,bold:true}}
     const gs=rn+1,ge=rn+r.groups[g].length;for(const [col,fn] of [['G',([it,n])=>it.p?netOf(it.p*n):0],['H',([it,n])=>it.p?r2(it.p*n-netOf(it.p*n)):0],['I',([it,n])=>(it.p||0)*n]]){const cc=gr.getCell(col);cc.value={formula:`SUM(${col}${gs}:${col}${ge})`,result:r.groups[g].reduce((s,x)=>s+fn(x),0)};cc.numFmt='#,##0.00'}gr.height=20;rn++;
     for(const [it,n] of r.groups[g]){const c=cat[it.c]||{},row=ws.getRow(rn);
-      if(c.i)ws.addImage(wb.addImage({base64:await b64(c.i),extension:'png'}),{tl:{col:0.1,row:rn-1+0.08},ext:{width:58,height:58}});
+      if(c.i)ws.addImage(wb.addImage({base64:await b64(c.i),extension:/\.jpe?g$/i.test(c.i)?'jpeg':'png'}),{tl:{col:0.1,row:rn-1+0.08},ext:{width:58,height:58}});
       row.getCell(2).value=it.c;const tl=(c.t||[]).map(l=>l.replace(/^•\s*/,'• '));row.getCell(3).value={richText:[{text:it.n,font:{...font,bold:true}},...(it.d?[{text:'\n'+it.d,font:{...font,size:9,color:{argb:'FF5B6472'}}}]:[]),...(tl.length?[{text:'\n'+tl.join('\n'),font:{...font,size:8.5,color:{argb:'FF3D4652'}}}]:[])]};const nl=1+(it.d?1:0)+tl.reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/72)),0);row.height=Math.max(50,nl*11.5+6);row.getCell(4).value=n;row.getCell(5).value=it.u||'';
       if(it.p){row.getCell(6).value=r2(it.p/(1+VAT)*10000)/10000;row.getCell(9).value={formula:`ROUND(D${rn}*F${rn}*1.21,2)`,result:it.p*n};row.getCell(7).value={formula:`ROUND(I${rn}/1.21,2)`,result:netOf(it.p*n)};row.getCell(8).value={formula:`I${rn}-G${rn}`,result:r2(it.p*n-netOf(it.p*n))}}else{for(const k of[6,7,8,9]){row.getCell(k).value='la cerere';row.getCell(k).alignment={horizontal:'right'}}}
       for(let i=1;i<=9;i++){const cc=row.getCell(i);if(i!==3)cc.font=font;cc.alignment={vertical:'top',wrapText:i===3,horizontal:i===4?'center':(i>=6&&i<=9)?'right':'left'};cc.border={bottom:{style:'thin',color:{argb:line}}}}
