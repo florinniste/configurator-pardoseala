@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797490485';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797490587';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -422,27 +422,26 @@ const schSVG=(d,pdf,ki)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8
  const coil=(x0,y0,w,h)=>{const a=ring(w,h,pp/2),b=ring(w,h,pp*1.5);if(!a.length)return'';const sh=q=>[x0+q[0],y0+q[1]];const A=a.map(sh),B=b.map(sh);
    const rr=pp*0.9;let o=RP([[x0-1,A[0][1]],...A],P.red,1.1,rr);if(B.length){o+=RP([[x0-1,B[0][1]],...B],P.blue,1.1,rr);const a=A[A.length-1],b=B[B.length-1],ru=Math.abs(a[1]-b[1])/2||pp/2,sw=b[1]<a[1]?1:0;o+=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${ru.toFixed(2)} ${ru.toFixed(2)} 0 0 ${sw} ${a[0].toFixed(1)} ${b[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" style="fill:none;stroke:${P.red};stroke-width:1.1;stroke-linecap:round"/>`}return o};
  // Geometria se desenează în coordonate „verticale” și se transpune (x↔y); textele și poza se pun direct în coordonatele finale.
- const G=22,RX=262;const rows=d.rs.map(p=>{const n=Math.max(1,p.c),rw=Math.sqrt(p.a*1.3),rh=p.a/rw;return{p,n,rw,rh,pw:rw*S,ph:rh*S}});
- let y=0;rows.forEach(r=>{r.h=Math.max(r.ph+8,200);r.y=y;y+=r.h+G});const H=Math.max(y-G,440);
- const maxPw=Math.max(...rows.map(r=>r.pw));const HF=RX+30+maxPw+118;
+ const G=16,RX=160;const rows=d.rs.map(p=>{const n=Math.max(1,p.c),rw=Math.sqrt(p.a*1.3),rh=p.a/rw;return{p,n,rw,rh,pw:rw*S,ph:rh*S}});
+ let y=0;rows.forEach(r=>{r.h=Math.max(r.ph+8,165);r.y=y;y+=r.h+G});const H=Math.max(y-G,600);
+ const maxPw=Math.max(...rows.map(r=>r.pw));const HF=RX+30+maxPw+96;
  let g='',t='';const im=ki||cat[dKit(d)]?.i;
- g+=R(0,0,190,H,P.box,P.nav,10);
- t+=T(12,22,dName(d),{b:1,s:13});
- if(im)t+=`<rect x="10" y="32" width="174" height="136" rx="6" style="fill:#ffffff"/><image href="${im}" x="12" y="34" width="170" height="132" preserveAspectRatio="xMidYMid meet"/>`;
- const cx=im?198:12;t+=T(cx,50,`Kit ${d.sz} circuite`,{s:11.5})+T(cx,64,dKit(d),{c:P.mute,s:10.5})+T(cx,86,'Casetă',{s:11.5})+T(cx,100,dCas(d),{c:P.mute,s:10.5});
- if(d.sv)t+=T(cx,122,'Modul comandă',{s:11.5})+T(cx,136,'PM100Y011',{c:P.mute,s:10.5});
- t+=T(cx,176,`${d.c} circ. · ${mp(d.a)}`,{b:1,s:11.5});
- g+=L(200,6,200,H-6,P.red,4)+L(212,6,212,H-6,P.blue,4);
+ g+=R(0,0,120,H,P.box,P.nav,10);
+ if(im)t+=`<rect x="8" y="8" width="128" height="104" rx="6" style="fill:#ffffff"/><image href="${im}" x="10" y="10" width="124" height="100" preserveAspectRatio="xMidYMid meet"/>`;
+ const cx=im?152:12;t+=T(cx,28,dName(d),{b:1,s:13})+T(cx+(H-cx)*0.62,28,`${d.c} circuite · ${mp(d.a)}`,{b:1,s:12});
+ const c2=cx+(H-cx)/3,c3=cx+2*(H-cx)/3;t+=T(cx,58,`Kit ${d.sz} circuite`,{s:11.5})+T(cx,73,dKit(d),{c:P.mute,s:10.5})+T(c2,58,'Casetă',{s:11.5})+T(c2,73,dCas(d),{c:P.mute,s:10.5});
+ if(d.sv)t+=T(c3,58,'Modul comandă',{s:11.5})+T(c3,73,'PM100Y011',{c:P.mute,s:10.5});
+ g+=L(128,6,128,H-6,P.red,4)+L(140,6,140,H-6,P.blue,4);
  let cn=0;for(const r of rows){const {p,n}=r,x0=RX+30,y0=r.y+8,sh=r.ph/n;
   g+=`<rect x="${x0}" y="${y0}" width="${r.pw.toFixed(1)}" height="${r.ph.toFixed(1)}" style="fill:${P.flr};stroke:${P.ink};stroke-width:2.4"/>`;
   for(let j=0;j<n;j++){const sy=y0+j*sh;if(j)g+=`<line x1="${x0}" y1="${sy}" x2="${x0+r.pw}" y2="${sy}" style="stroke:${P.line};stroke-width:.6;stroke-dasharray:3 3"/>`;
    g+=coil(x0,sy,r.pw,sh);
-   const ya=sy+sh-pp/2,yb=sy+sh-pp*1.5;g+=RP([[212,yb-14],[212,yb],[x0,yb]],P.blue,1.4,8)+RP([[200,ya-14],[200,ya],[x0,ya]],P.red,1.4,8);
-   cn++;t+=T(yb-3,262,'C'+cn,{c:P.mute,s:9.5,b:1,a:'end'});
-   if(p.t)g+=`<rect x="${222+(j%2)*14}" y="${(ya+yb)/2-4}" width="10" height="8" rx="2" style="fill:${P.nav}"/>`}
+   const ya=sy+sh-pp/2,yb=sy+sh-pp*1.5;g+=RP([[140,yb-14],[140,yb],[x0,yb]],P.blue,1.4,8)+RP([[128,ya-14],[128,ya],[x0,ya]],P.red,1.4,8);
+   cn++;t+=T(yb-3,176,'C'+cn,{c:P.mute,s:9.5,b:1,a:'end'});
+   if(p.t)g+=`<rect x="${150+(j%2)*12}" y="${(ya+yb)/2-4}" width="10" height="8" rx="2" style="fill:${P.nav}"/>`}
   if(p.t){const tx=x0+r.pw-30,ty=y0+6;g+=R(tx,ty,24,18,P.gbg,P.grn,4);t+=T(ty+9,tx+16,'°C',{c:P.grn,b:1,s:9.5,a:'middle'})}
-  const ix=y0,iy=x0+r.pw+20;t+=T(ix,iy,p.n,{b:1,s:13.5})+T(ix,iy+17,`${mp(p.a)} · ${n} ${n===1?'circuit':'circuite'}`,{c:P.mute,s:11.5})+T(ix,iy+32,`~${Math.round(p.a*10)} ml țeavă, pas 10 cm`,{c:P.mute,s:11.5});
-  t+=T(ix,iy+49,p.t?`${n} ${n===1?'servomotor':'servomotoare'} R473X221`:'Fără termostat',{s:11});if(p.t)t+=T(ix,iy+64,'Termostat K494AY001',{s:11})}
+  const ix=y0,iy=x0+r.pw+18;t+=T(ix,iy,p.n,{b:1,s:13})+T(ix,iy+16,`${mp(p.a)} · ${n} ${n===1?'circuit':'circuite'}`,{c:P.mute,s:11.5})+T(ix,iy+30,`~${Math.round(p.a*10)} ml țeavă, pas 10 cm`,{c:P.mute,s:11.5});
+  t+=T(ix,iy+45,p.t?`${n} ${n===1?'servomotor':'servomotoare'} R473X221`:'Fără termostat',{s:11});if(p.t)t+=T(ix,iy+59,'Termostat K494AY001',{s:11})}
  const sy0=HF-8;t+=L(H-60,sy0,H-60+S,sy0,P.ink,1.4)+L(H-60,sy0-4,H-60,sy0+4,P.ink,1.4)+L(H-60+S,sy0-4,H-60+S,sy0+4,P.ink,1.4)+T(H-64,sy0+4,'1 m',{c:P.mute,s:10,a:'end'});
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.toFixed(0)} ${HF.toFixed(0)}" width="${H.toFixed(0)}" height="${HF.toFixed(0)}" role="img" aria-label="Schemă ${X(dName(d))}"><g transform="matrix(0 1 1 0 0 0)">${g}</g>${t}</svg>`};
 const schLegend='<div class="slg"><span><i style="background:#d23a3a"></i>tur</span><span><i style="background:#3b7be0"></i>retur</span><span><i class="sv"></i>servomotor</span><span><i class="th">°C</i>termostat</span></div>';
