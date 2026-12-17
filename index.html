@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797494631';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797494696';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -430,6 +430,13 @@ body.docs .kpis,body.docs .go,body.docs .client{display:none!important}
 .acts #copy{display:none!important}.acts #back{grid-column:1/-1}
 .disc b{font-size:15px;color:var(--ink)}.otot{margin-left:auto;text-align:right;background:var(--gbg);border:1px solid color-mix(in srgb,var(--gtx) 30%,transparent);border-radius:12px;padding:8px 16px;align-self:center}.otot span{display:block;font-size:12px;font-weight:700;color:var(--gtx)}.otot b{display:block;font-size:22px;color:var(--gtx);white-space:nowrap}@media(max-width:899px){.otot{margin-left:0;text-align:left;width:100%;box-sizing:border-box}}
 .disc{flex-direction:column;align-items:flex-start;gap:4px}.disc .dr{display:flex;align-items:center;gap:8px}.disc small{font-size:12.5px;color:var(--mute)}@media (min-width:900px){.ocfg fieldset:has(.disc)>.disc{overflow:hidden}}
+/* ocfg aliniere */
+@media (min-width:900px){.ohd .ocfg{display:grid!important;grid-template-columns:auto auto 1fr auto;align-items:start;column-gap:40px}
+ .ocfg fieldset>legend{float:none!important;height:auto!important;display:block!important;margin:0 0 6px!important;font-size:13px}
+ .ocfg fieldset>.seg,.ocfg .disc .dr{height:40px;align-items:center}.ocfg .seg label span{min-height:40px!important}
+ .ocfg fieldset>.rate,.ocfg .disc small{display:block;margin:6px 0 0!important;font-size:12.5px;line-height:1.3;color:var(--mute)}
+ .ocfg .disc{overflow:visible!important;gap:0}.ocfg .otot{grid-column:4;align-self:center}}
+.ocfg .disc input{height:40px;min-height:40px;box-sizing:border-box}
 </style>
 <script>
 {
