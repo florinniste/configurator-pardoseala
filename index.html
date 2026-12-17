@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797492552';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797492661';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -610,7 +610,7 @@ async function makePDF(){
         {text:[{text:'Suprafață: ',color:'#5b6472'},{text:mp(r.A),bold:true},{text:'    Circuite: ',color:'#5b6472'},{text:String(r.C),bold:true},{text:'    Țeavă: ',color:'#5b6472'},{text:int(r.T)+' ml',bold:true},{text:'    Termostate: ',color:'#5b6472'},{text:String(r.TH),bold:true}]},
         {text:[{text:'Sistem: ',color:'#5b6472'},{text:sysTxt(),bold:true}],margin:[0,3,0,0]},
         {text:[{text:'Distribuitoare: ',color:'#5b6472'},{text:`${r.N} · ${modeTxt()}`,bold:true}],margin:[0,3,0,0]}]}]},
-      {text:'Date introduse',bold:true,fontSize:11,margin:[0,14,0,4]},
+      {text:'Date proiect',bold:true,fontSize:11,margin:[0,14,0,4]},
       {text:inOpts().flatMap(([a,b],i)=>[{text:(i?'     ':'')+a+': ',color:'#5b6472'},{text:b,bold:true}]),margin:[0,0,0,4]},
       {table:{headerRows:1,widths:[70,'*',60,50],body:[[{text:'Nivel',style:'th'},{text:'Cameră',style:'th'},{text:'Suprafață',style:'th',alignment:'right'},{text:'Termostat',style:'th',alignment:'center'}],...inRooms().map(x=>[x.l,x.n,{text:mp(x.a),alignment:'right'},{text:x.t?'da':'nu',alignment:'center'}]),[{text:`Total ${inRooms().length} camere`,bold:true,colSpan:2},{},{text:mp(r.A),bold:true,alignment:'right'},{text:String(inRooms().filter(x=>x.t).length),bold:true,alignment:'center'}]]},layout:'lightHorizontalLines'},
       {text:'Repartizare pe distribuitoare',bold:true,fontSize:11,margin:[0,14,0,4]},
