@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797494547';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797494631';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -279,7 +279,8 @@ details li.p{list-style:none;margin-inline-start:-18px}
     <label><input type="radio" name="cur" value="RON" checked><span>RON</span></label>
     <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
   </div><p class="rate">Curs de facturare: <b id="rk">—</b> lei/EUR<span id="bnr" hidden></span><span id="bnrd" hidden></span></p></fieldset>
-  <fieldset class="ocf"><legend>Discount</legend><div class="disc"><input id="disc" type="number" min="0" max="90" step="0.5" inputmode="decimal" value="0" aria-label="Discount la prețul de listă, procente"><span>% la prețul de listă</span></div></fieldset>
+  <fieldset class="ocf"><legend>Discount</legend><div class="disc"><div class="dr"><input id="disc" type="number" min="0" max="90" step="0.5" inputmode="decimal" value="0" aria-label="Discount la prețul de listă, procente"><b>%</b></div><small>la prețul de listă</small></div></fieldset>
+  <div class="otot"><span>Total ofertă cu TVA</span><b id="otot">—</b></div>
   </div>
   <div class="acts">
     <button id="back" type="button">← Modifică datele</button>
@@ -427,6 +428,8 @@ body.docs .kpis,body.docs .go,body.docs .client{display:none!important}
 @media(max-width:899px){.ocfg{flex-direction:column;gap:12px}}
 .need{display:block;font-size:12px;font-weight:600;color:#9a5b00;margin-top:3px}
 .acts #copy{display:none!important}.acts #back{grid-column:1/-1}
+.disc b{font-size:15px;color:var(--ink)}.otot{margin-left:auto;text-align:right;background:var(--gbg);border:1px solid color-mix(in srgb,var(--gtx) 30%,transparent);border-radius:12px;padding:8px 16px;align-self:center}.otot span{display:block;font-size:12px;font-weight:700;color:var(--gtx)}.otot b{display:block;font-size:22px;color:var(--gtx);white-space:nowrap}@media(max-width:899px){.otot{margin-left:0;text-align:left;width:100%;box-sizing:border-box}}
+.disc{flex-direction:column;align-items:flex-start;gap:4px}.disc .dr{display:flex;align-items:center;gap:8px}.disc small{font-size:12.5px;color:var(--mute)}@media (min-width:900px){.ocfg fieldset:has(.disc)>.disc{overflow:hidden}}
 </style>
 <script>
 {
@@ -575,7 +578,7 @@ function render(){reprice();
   const cards=`<div class="lvc"><div class="lvk lvp"><h5>General</h5><dl>${kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(String(b))}</dd>`).join('')}</dl></div>${lvs.map(L=>{const xs=ir.filter(x=>x.l===L);return `<div class="lvk"><h5>${esc(L)}</h5><table class="lvtb"><thead><tr><th>Cameră</th><th class="n">Suprafață</th><th class="n">Circuite</th><th class="n">Termostat</th></tr></thead><tbody>${xs.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${esc(mp(x.a))}</td><td class="n">${cc(x.a)}</td><td class="n">${x.t?'da':'nu'}</td></tr>`).join('')}</tbody><tfoot><tr><td>${xs.length} camere</td><td class="n">${esc(mp(xs.reduce((a,x)=>a+x.a,0)))}</td><td class="n">${xs.reduce((a,x)=>a+cc(x.a),0)}</td><td class="n">${xs.filter(x=>x.t).length}</td></tr></tfoot></table></div>`}).join('')}</div>`;$('inp').innerHTML=`<div class="io">${inOpts().map(([a,b])=>`<div><span>${esc(a)}:</span><b>${esc(b)}</b></div>`).join('')}</div><table class="rt"><thead><tr><th>Nivel</th><th>Cameră</th><th class="n">Suprafață</th><th class="n">Termostat</th></tr></thead><tbody>${ir.map(x=>`<tr><td>${esc(x.l)}</td><td>${esc(x.n)}</td><td class="n">${esc(mp(x.a))}</td><td class="n">${x.t?'da':'nu'}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total ${ir.length} camere</td><td class="n">${esc(mp(r.A))}</td><td class="n">${ir.filter(x=>x.t).length}</td></tr></tfoot></table>`+cards}
   $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' ml';$('kN').textContent=r.N;$('kR').textContent=r.NR;$('kTH').textContent=r.TH;$('kSV').textContent=r.SV;
   r.totN=r.gOrder.reduce((s,g)=>s+r.groups[g].reduce((a,[it,n])=>a+(it.p?netOf(it.p*n):0),0),0);r.totV=r2(r.tot-r.totN);r.totL=r2(r.gOrder.reduce((s,g)=>s+r.groups[g].reduce((a,[it,n])=>a+(it.p&&it.nl?it.nl*n:0),0),0));r.totD=r2(r.totL-r.totN);
-  $('tot').textContent=ron(r.tot);$('totN').textContent=ron(r.totN);$('totV').textContent=ron(r.totV);document.querySelectorAll('.tt .dl').forEach(e=>e.hidden=!DISC);$('totL').textContent=ron(r.totL);$('dlab').textContent=`Discount ${String(DISC).replace('.',',')}%`;$('totD').textContent='− '+ron(r.totD);
+  $('tot').textContent=ron(r.tot);$('otot').textContent=ron(r.tot);$('totN').textContent=ron(r.totN);$('totV').textContent=ron(r.totV);document.querySelectorAll('.tt .dl').forEach(e=>e.hidden=!DISC);$('totL').textContent=ron(r.totL);$('dlab').textContent=`Discount ${String(DISC).replace('.',',')}%`;$('totD').textContent='− '+ron(r.totD);
   const fb=(t,rows)=>`<div class="fbox"><h4>${t}</h4><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
   $('facts').innerHTML=fb('Date client',[...(cliRows().length?cliRows():[['Client','—']]),['Data ofertei',today()]])+fb('Date proiect',[['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' ml'],['Termostate',r.TH],['Servomotoare',r.SV],['Distribuitoare',r.N],['Sistem',sysTxt()],['Kit distribuitor',modeTxt()]]);
   const prod=(c,q)=>{const it=ITEMS.find(x=>x.c===c)||{n:c},im=cat[c]?.i;return `<div class="dp">${im?`<img class="dpi" src="${esc(im)}" alt="">`:''}<div><span class="pn">${esc(it.n)}</span><span class="pc">${esc(c)}</span></div><b class="dq">${q} ${esc(it.u||'buc')}</b></div>`};
