@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797492661';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797493025';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -217,6 +217,7 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="cur" value="RON" checked><span>RON</span></label>
     <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
   </div><p class="rate">Curs de facturare: <b id="rk">—</b> lei/EUR<span id="bnr" hidden></span><span id="bnrd" hidden></span></p></fieldset>
+  <fieldset><legend>Discount</legend><div class="disc"><input id="disc" type="number" min="0" max="90" step="0.5" inputmode="decimal" value="0" aria-label="Discount la prețul de listă, procente"><span>% la prețul de listă</span></div></fieldset>
   <div><legend>Distribuitoare</legend><p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; peste aceste limite camerele se împart pe mai multe distribuitoare.</p><div class="lv" id="lv"></div><div id="grpbox"></div></div>
   <div class="concl" id="concl" aria-live="polite"></div>
 </aside>
@@ -297,7 +298,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
     <thead><tr><th style="width:88px">Foto</th><th>Produs și date tehnice</th><th>Cant.</th><th>UM</th><th class="r">Preț unitar<br>fără TVA</th><th class="r">Valoare<br>fără TVA</th><th class="r">TVA 21%</th><th class="r">Valoare<br>cu TVA</th></tr></thead>
     <tbody id="ob"></tbody>
   </table></div>
-  <div class="sum"><div><table class="tt"><tr><td>Total fără TVA</td><td id="totN">0 lei</td></tr><tr><td>TVA 21%</td><td id="totV">0 lei</td></tr></table><span>Total cu TVA</span><b id="tot">0 lei</b></div></div>
+  <div class="sum"><div><table class="tt"><tr class="dl" hidden><td>Valoare listă fără TVA</td><td id="totL"></td></tr><tr class="dl" hidden><td id="dlab">Discount</td><td id="totD"></td></tr><tr><td>Total fără TVA</td><td id="totN">0 lei</td></tr><tr><td>TVA 21%</td><td id="totV">0 lei</td></tr></table><span>Total cu TVA</span><b id="tot">0 lei</b></div></div>
   <p class="fine">Banda perimetrală este estimată din suprafața camerelor.</p>
 </div></section>
 </div>
@@ -405,6 +406,7 @@ details>summary{color:var(--gtx)!important;background:var(--gbg);border:1px soli
 @media (min-width:900px){aside fieldset>legend{float:left;width:9.5em;margin:0;padding:0;line-height:1.2;align-self:center}aside fieldset{display:block}aside fieldset::after{content:'';display:block;clear:both}aside fieldset>legend{height:44px;display:flex;align-items:center}aside fieldset>.seg{overflow:hidden}aside fieldset>.seg label span{min-height:44px;padding-block:4px}aside fieldset>.rate{margin-left:9.5em;margin-top:4px}}
 @media (min-width:900px){#rb td:first-child select{width:7.2em}#rb td:first-child,#rb~thead th:first-child{width:7.6em}}
 .lvr{grid-template-columns:8.5em minmax(0,1fr) 5em 4.5em!important}.lvr .lc,.lvr .lm{text-align:end;white-space:nowrap}.lvr .lc{font-weight:600}.drl{grid-template-columns:minmax(0,1fr) 5em 4.5em!important}#lv{padding-inline-end:14px}#grpbox{margin-inline-end:14px}
+.disc{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}.disc input{width:5.5em;min-height:40px;font-size:15px;font-weight:600;text-align:end;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 </style>
 <script>
 {
@@ -462,10 +464,10 @@ const narrow=matchMedia('(max-width:600px)');
 const DEMO=[['parter','Hol',6],['parter','Baie',4.6],['parter','Living',28],['parter','Bucătărie',20],['etaj 1','Hol',10],['etaj 1','Dormitor matrimonial',30],['etaj 1','Dormitor',20],['etaj 1','Cameră copii',20],['etaj 1','Baie',8.75]];
 const K='radox-pardoseala-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let CUR='RON',BNR=0,BNRD='',ITEMS=[];const curTxt=()=>KF()?`1 EUR = ${KF().toLocaleString('ro-RO',{minimumFractionDigits:4})} lei (curs BNR ${BNR.toLocaleString('ro-RO',{minimumFractionDigits:4})}${BNRD?' din '+new Date(BNRD+'T12:00:00').toLocaleDateString('ro-RO'):''} + 1%)`:'—';const KF=()=>Math.round(BNR*1.01*10000)/10000;const CURL=()=>CUR==='EUR'?'EUR':'lei';
+let DISC=0,CUR='RON',BNR=0,BNRD='',ITEMS=[];const curTxt=()=>KF()?`1 EUR = ${KF().toLocaleString('ro-RO',{minimumFractionDigits:4})} lei (curs BNR ${BNR.toLocaleString('ro-RO',{minimumFractionDigits:4})}${BNRD?' din '+new Date(BNRD+'T12:00:00').toLocaleDateString('ro-RO'):''} + 1%)`:'—';const KF=()=>Math.round(BNR*1.01*10000)/10000;const CURL=()=>CUR==='EUR'?'EUR':'lei';
 const ron=v=>v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+(CUR==='EUR'?' EUR':' lei');
 async function loadList(){try{await loadJS(LIB.xls);const b=await (await fetch('lista-preturi.xlsx',{cache:'no-store'})).arrayBuffer();const wb=new ExcelJS.Workbook();await wb.xlsx.load(b);const ws=wb.worksheets[0],m={};ws.eachRow((row,n)=>{if(n<5)return;const c=String(row.getCell(1).value||'').trim(),pv=row.getCell(4).value,q=row.getCell(6).value;const pr=typeof pv==='object'&&pv?pv.result:pv;if(c&&typeof pr==='number'&&pr>0)m[c]=pr*(typeof q==='number'&&q>0?q:1)});return m}catch(e){try{return await (await fetch('lista-preturi.json',{cache:'no-store'})).json()}catch(e2){console.error('LISTA',e,e2);return null}}}
-function reprice(){CUR=opt('cur');const k=KF();ITEMS=meta.items.map(i=>{let p=i.p;if(i.e!=null){const net=CUR==='EUR'?Math.round(i.e*100)/100:(k?Math.round(i.e*k*100)/100:0);p=net?Math.round(net*(1+VAT)*100)/100:null}else if(p&&CUR==='EUR')p=k?Math.round(p/k*100)/100:null;return{...i,p}});$('rk').textContent=k?k.toLocaleString('ro-RO',{minimumFractionDigits:4}):'—'}
+function reprice(){CUR=opt('cur');const v=parseFloat(String($('disc').value).replace(',','.'));DISC=v>0&&v<=90?v:0;const f=1-DISC/100,k=KF();ITEMS=meta.items.map(i=>{let nl=null;if(i.e!=null){nl=CUR==='EUR'?Math.round(i.e*100)/100:(k?Math.round(i.e*k*100)/100:0)}else if(i.p){nl=CUR==='EUR'?(k?Math.round(i.p/(1+VAT)/k*100)/100:0):Math.round(i.p/(1+VAT)*100)/100}const net=nl?Math.round(nl*f*100)/100:0;return{...i,nl:nl||null,p:net?Math.round(net*(1+VAT)*100)/100:null}});$('rk').textContent=k?k.toLocaleString('ro-RO',{minimumFractionDigits:4}):'—'}
 const int=v=>Math.round(v).toLocaleString('ro-RO');
 const mp=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:1})+' mp';
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:0};
@@ -477,8 +479,8 @@ const CL=()=>Object.fromEntries(Object.entries(CF).map(([k,id])=>[k,$(id).value.
 const cliRows=()=>{const c=CL();return [['Client',c.n],['Proiect',c.p],['Telefon',c.t],['E-mail',c.e]].filter(x=>x[1])};
 let meta=null,cat={},rooms=[],undoRow=null,last=null,dl=null;
 
-function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.rooms)){rooms=s.rooms.map(r=>r.length>=4?[r[0],r[1],(num(r[2])*num(r[3]))?+(num(r[2])*num(r[3])).toFixed(2):'']:r).map(r=>[LVMIG(r[0]),r[1],r[2]]);if(s.v>=2)rooms=s.rooms;for(const k of['sys','pump','cur']){const e=document.querySelector(`input[name=${k}][value="${s[k]}"]`);if(e)e.checked=true}const c=typeof s.cl==='string'?{n:s.cl}:(s.cl||{});for(const [k,id] of Object.entries(CF))$(id).value=c[k]||'';return}}catch(e){}rooms=DEMO.map(r=>[...r])}
-function save(){try{localStorage.setItem(K,JSON.stringify({v:2,rooms,cl:CL(),sys:opt('sys'),pump:opt('pump'),cur:opt('cur')}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.rooms)){rooms=s.rooms.map(r=>r.length>=4?[r[0],r[1],(num(r[2])*num(r[3]))?+(num(r[2])*num(r[3])).toFixed(2):'']:r).map(r=>[LVMIG(r[0]),r[1],r[2]]);if(s.v>=2)rooms=s.rooms;if(typeof s.disc==='number')$('disc').value=s.disc;for(const k of['sys','pump','cur']){const e=document.querySelector(`input[name=${k}][value="${s[k]}"]`);if(e)e.checked=true}const c=typeof s.cl==='string'?{n:s.cl}:(s.cl||{});for(const [k,id] of Object.entries(CF))$(id).value=c[k]||'';return}}catch(e){}rooms=DEMO.map(r=>[...r])}
+function save(){try{localStorage.setItem(K,JSON.stringify({v:2,rooms,cl:CL(),sys:opt('sys'),pump:opt('pump'),cur:opt('cur'),disc:DISC}))}catch(e){}}
 
 function drawRooms(){
   if(typeof cbClose==='function')try{cbClose()}catch(e){}
@@ -550,8 +552,8 @@ function render(){reprice();
   {const ir=inRooms();const lvs=[...new Set(ir.map(x=>x.l))];const cc=a=>Math.max(1,Math.ceil(a/9-1e-9));const kv=[['Tip sistem',sysTxt()],['Kit distribuitor',modeTxt()],['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' ml'],['Distribuitoare',r.N],['Termostate',r.TH],['Servomotoare',r.SV]];
   const cards=`<div class="lvc"><div class="lvk lvp"><h5>General</h5><dl>${kv.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(String(b))}</dd>`).join('')}</dl></div>${lvs.map(L=>{const xs=ir.filter(x=>x.l===L);return `<div class="lvk"><h5>${esc(L)}</h5><table class="lvtb"><thead><tr><th>Cameră</th><th class="n">Suprafață</th><th class="n">Circuite</th><th class="n">Termostat</th></tr></thead><tbody>${xs.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${esc(mp(x.a))}</td><td class="n">${cc(x.a)}</td><td class="n">${x.t?'da':'nu'}</td></tr>`).join('')}</tbody><tfoot><tr><td>${xs.length} camere</td><td class="n">${esc(mp(xs.reduce((a,x)=>a+x.a,0)))}</td><td class="n">${xs.reduce((a,x)=>a+cc(x.a),0)}</td><td class="n">${xs.filter(x=>x.t).length}</td></tr></tfoot></table></div>`}).join('')}</div>`;$('inp').innerHTML=`<div class="io">${inOpts().map(([a,b])=>`<div><span>${esc(a)}:</span><b>${esc(b)}</b></div>`).join('')}</div><table class="rt"><thead><tr><th>Nivel</th><th>Cameră</th><th class="n">Suprafață</th><th class="n">Termostat</th></tr></thead><tbody>${ir.map(x=>`<tr><td>${esc(x.l)}</td><td>${esc(x.n)}</td><td class="n">${esc(mp(x.a))}</td><td class="n">${x.t?'da':'nu'}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total ${ir.length} camere</td><td class="n">${esc(mp(r.A))}</td><td class="n">${ir.filter(x=>x.t).length}</td></tr></tfoot></table>`+cards}
   $('kA').textContent=mp(r.A);$('kC').textContent=r.C;$('kT').textContent=int(r.T)+' ml';$('kN').textContent=r.N;$('kR').textContent=r.NR;$('kTH').textContent=r.TH;$('kSV').textContent=r.SV;
-  r.totN=r.gOrder.reduce((s,g)=>s+r.groups[g].reduce((a,[it,n])=>a+(it.p?netOf(it.p*n):0),0),0);r.totV=r2(r.tot-r.totN);
-  $('tot').textContent=ron(r.tot);$('totN').textContent=ron(r.totN);$('totV').textContent=ron(r.totV);
+  r.totN=r.gOrder.reduce((s,g)=>s+r.groups[g].reduce((a,[it,n])=>a+(it.p?netOf(it.p*n):0),0),0);r.totV=r2(r.tot-r.totN);r.totL=r2(r.gOrder.reduce((s,g)=>s+r.groups[g].reduce((a,[it,n])=>a+(it.p&&it.nl?it.nl*n:0),0),0));r.totD=r2(r.totL-r.totN);
+  $('tot').textContent=ron(r.tot);$('totN').textContent=ron(r.totN);$('totV').textContent=ron(r.totV);document.querySelectorAll('.tt .dl').forEach(e=>e.hidden=!DISC);$('totL').textContent=ron(r.totL);$('dlab').textContent=`Discount ${String(DISC).replace('.',',')}%`;$('totD').textContent='− '+ron(r.totD);
   const fb=(t,rows)=>`<div class="fbox"><h4>${t}</h4><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
   $('facts').innerHTML=fb('Date client',[...(cliRows().length?cliRows():[['Client','—']]),['Data ofertei',today()]])+fb('Date proiect',[['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' ml'],['Termostate',r.TH],['Servomotoare',r.SV],['Distribuitoare',r.N],['Sistem',sysTxt()],['Kit distribuitor',modeTxt()]]);
   const prod=(c,q)=>{const it=ITEMS.find(x=>x.c===c)||{n:c},im=cat[c]?.i;return `<div class="dp">${im?`<img class="dpi" src="${esc(im)}" alt="">`:''}<div><span class="pn">${esc(it.n)}</span><span class="pc">${esc(c)}</span></div><b class="dq">${q} ${esc(it.u||'buc')}</b></div>`};
@@ -584,7 +586,7 @@ function offerText(){
   L.push(`Data: ${today()} · Suprafață ${mp(r.A)} · ${r.C} circuite · ${int(r.T)} ml țeavă · ${r.TH} termostate`);
   L.push(`Sistem: ${sysTxt()} · Distribuitoare: ${modeTxt()}`);L.push('','DATE INTRODUSE');for(const [a,b] of inOpts())L.push(`  ${a}: ${b}`);for(const x of inRooms())L.push(`  ${x.l} · ${x.n}: ${mp(x.a)}${x.t?' · termostat':''}`);L.push('','REPARTIZARE PE DISTRIBUITOARE');L.push('  Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; camerele mai mari se împart pe mai multe distribuitoare.');for(const d of r.D){L.push(`  ${dName(d)} · `+dEq(d).map(([c,q])=>`${q}× ${c}`).join(' · '));for(const p of d.rs)L.push(`    - ${p.n}: ${p.c} circ. · ${mp(p.a)}${p.t?' · termostat':''}`);L.push(`    Total distribuitor: ${d.c} circ. · ${mp(d.a)} · ${d.th} termostate · ${d.sv} servomotoare`)}L.push('');
   for(const g of r.gOrder){L.push(g.toUpperCase());for(const [it,n] of r.groups[g])L.push(`  ${it.c}  ${it.n}  —  ${n} ${it.u} × ${it.p?ron(it.p):'la cerere'} = ${it.p?ron(it.p*n):'la cerere'}`);{const t=gTot(r.groups[g]);L.push(`  Subtotal ${g}: fără TVA ${ron(t.n)} · TVA 21% ${ron(t.v)} · cu TVA ${ron(t.t)}`)}L.push('')}
-  L.push('Total fără TVA: '+ron(r.totN),'TVA 21%: '+ron(r.totV),'TOTAL CU TVA: '+ron(r.tot),'Banda perimetrală este estimată din suprafața camerelor.');
+  if(DISC)L.push('Valoare listă fără TVA: '+ron(r.totL),`Discount ${String(DISC).replace('.',',')}%: − `+ron(r.totD));L.push('Total fără TVA: '+ron(r.totN),'TVA 21%: '+ron(r.totV),'TOTAL CU TVA: '+ron(r.tot),'Banda perimetrală este estimată din suprafața camerelor.');
   return L.join('\n');
 }
 
@@ -623,7 +625,7 @@ async function makePDF(){
       {text:'Produse',bold:true,fontSize:11,margin:[0,12,0,4]},
       {table:{headerRows:1,widths:[32,'*',20,22,48,52,44,54],body},
         layout:{hLineWidth:(i,n)=>i===1?1.5:0.5,hLineColor:(i)=>i===1?NAVY:'#d9dee5',vLineWidth:()=>0,paddingTop:()=>5,paddingBottom:()=>5}},
-      {columns:[{text:''},{width:200,table:{widths:['*'],body:[[{stack:[{columns:[{text:'Total fără TVA',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totN),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}]},{columns:[{text:'TVA 21%',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totV),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}],margin:[0,2,0,6]},{text:'TOTAL CU TVA',fontSize:8,bold:true,color:'#0f6e56',alignment:'right'},{text:ron(r.tot),fontSize:18,bold:true,color:'#0f6e56',alignment:'right'}],fillColor:'#e8f5ef',margin:[10,8,10,8]}]]},layout:'noBorders'}],margin:[0,12,0,0]},
+      {columns:[{text:''},{width:200,table:{widths:['*'],body:[[{stack:[...(DISC?[{columns:[{text:'Valoare listă fără TVA',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totL),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}]},{columns:[{text:`Discount ${String(DISC).replace('.',',')}%`,fontSize:8.5,color:'#0f6e56'},{text:'− '+ron(r.totD),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}],margin:[0,2,0,2]}]:[]),{columns:[{text:'Total fără TVA',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totN),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}]},{columns:[{text:'TVA 21%',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totV),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}],margin:[0,2,0,6]},{text:'TOTAL CU TVA',fontSize:8,bold:true,color:'#0f6e56',alignment:'right'},{text:ron(r.tot),fontSize:18,bold:true,color:'#0f6e56',alignment:'right'}],fillColor:'#e8f5ef',margin:[10,8,10,8]}]]},layout:'noBorders'}],margin:[0,12,0,0]},
       ],
     styles:{th:{bold:true,color:NAVY,fontSize:8.5}}};
   return new Promise(ok=>pdfMake.createPdf(dd).getBlob(ok));
@@ -662,6 +664,7 @@ async function makeXLS(){
       for(let i=1;i<=9;i++){const cc=row.getCell(i);if(i!==3)cc.font=font;cc.alignment={vertical:'top',wrapText:i===3,horizontal:i===4?'center':(i>=6&&i<=9)?'right':'left'};cc.border={bottom:{style:'thin',color:{argb:line}}}}
       for(const k of[6,7,8,9])row.getCell(k).numFmt='#,##0.00';valCells.push(rn);rn++}}
   rn++;const sumOf=col=>valCells.length?`SUM(${valCells.map(x=>col+x).join(',')})`:'0';
+  if(DISC){for(const [lbl,res] of [[`Valoare listă fără TVA (${CURL()})`,r.totL],[`Discount ${String(DISC).replace('.',',')}% (${CURL()})`,-r.totD]]){const rr=ws.getRow(rn);ws.mergeCells(rn,6,rn,8);rr.getCell(6).value=lbl;rr.getCell(6).alignment={horizontal:'right'};rr.getCell(6).font=font;rr.getCell(9).value=res;rr.getCell(9).numFmt='#,##0.00';rr.getCell(9).font=font;rn++}}
   for(const [lbl,col,res] of [[`Total fără TVA (${CURL()})`,'G',r.totN],[`TVA 21% (${CURL()})`,'H',r.totV]]){const rr=ws.getRow(rn);ws.mergeCells(rn,6,rn,8);rr.getCell(6).value=lbl;rr.getCell(9).value={formula:sumOf(col),result:res};rr.getCell(6).alignment={horizontal:'right'};rr.getCell(6).font={...font};rr.getCell(9).font={...font,bold:true};rr.getCell(9).numFmt='#,##0.00';rn++}
   const tr=ws.getRow(rn);ws.mergeCells(rn,6,rn,8);tr.getCell(6).value=`TOTAL CU TVA (${CURL()})`;tr.getCell(9).value={formula:sumOf('I'),result:r.tot};
   for(const i of[6,7,8,9]){const cc=tr.getCell(i);cc.fill={type:'pattern',pattern:'solid',fgColor:{argb:gbg}};cc.font={name:'Arial',size:12,bold:true,color:{argb:green}};cc.alignment={horizontal:'right',vertical:'middle'}}
@@ -731,7 +734,7 @@ $('undo').onclick=()=>{if(undoRow){rooms.splice(undoRow[0],0,undoRow[1]);undoRow
 $('add').onclick=()=>{rooms.push([rooms.at(-1)?.[0]||'parter','Camera '+(rooms.length+1),'','',true]);drawRooms();render();$('rb').querySelector('tr:last-child input.nm')?.select()};
 $('demo').onclick=()=>{rooms=DEMO.map(r=>[...r]);drawRooms();render()};
 $('clr').onclick=()=>{undoRow=null;$('undo').hidden=true;rooms=[['parter','Camera 1','']];drawRooms();render()};
-document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',render));
+document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',render));$('disc').addEventListener('input',render);
 
 for(const id of Object.values(CF))$(id).addEventListener('input',render);
 $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
