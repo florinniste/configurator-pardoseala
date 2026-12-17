@@ -186,7 +186,7 @@ legend{font-weight:700;margin-bottom:8px}
   <div class="k"><span>Distribuitoare</span><b id="kN">0</b></div>
   <div class="k"><span>Termostate</span><b id="kTH">0</b></div>
   <div class="k"><span>Servomotoare</span><b id="kSV">0</b></div>
-  <div class="k kgo" hidden><button class="gobtn" type="button" data-go>Vezi oferta</button></div>
+  <div class="k kgo" hidden><button class="gobtn" type="button" data-go>Configurează oferta</button></div>
 </div></section>
 <main class="wrap">
 <section style="position:relative">
@@ -218,16 +218,35 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="pump" value="da" checked><span id="pmpDa">Kit distribuitor cu grup de amestec, complet echipat</span></label>
     <label><input type="radio" name="pump" value="nu"><span id="pmpNu">Kit distribuitor fără grup de amestec, complet echipat</span></label>
   </div></fieldset>
-  <div><legend>Distribuitoare</legend><p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult <span class="maxc">12</span> circuite și 90 mp; peste aceste limite camerele se împart pe mai multe distribuitoare.</p><div class="lv" id="lv"></div><div id="grpbox"></div></div>
   <div class="concl" id="concl" aria-live="polite"></div>
 </aside>
 </main>
 <section class="go"><div class="wrap">
-  <button id="toOffer" type="button">Vezi oferta</button>
+  <button id="toOffer" type="button">Configurează oferta</button>
 </div></section>
 </div>
 
-<!-- ================= PAGINA 2: OFERTA ================= -->
+<!-- ================= PAGINA 2: CONFIGURARE ================= -->
+<div id="pCfg" hidden>
+<section class="ohd"><div class="wrap"><div class="acts cfga">
+  <button id="cfgBack" type="button">← Modifică datele</button>
+  <button class="prim" id="cfgGo" type="button">Vezi oferta →</button>
+</div></div></section>
+<section class="offer cfgw"><div class="wrap">
+  <div class="cfgd"><h3 class="dh">Distribuitoare</h3><p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult <span class="maxc">12</span> circuite și 90 mp; peste aceste limite camerele se împart pe mai multe distribuitoare.</p><div class="lv" id="lv"></div><div id="grpbox"></div></div>
+  <div id="owarn" style="margin-bottom:10px"></div>
+  <h3 class="dh"><span class="hdk">Date proiect</span><span class="hmb">Date introduse</span></h3>
+  <div id="inp" class="inp"></div>
+  <h3 class="dh">Repartizare pe distribuitoare</h3>
+  <p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult <span class="maxc">12</span> circuite și 90 mp; camerele mai mari se împart pe mai multe distribuitoare.</p>
+  <div class="scroll"><table class="ot dt"><thead><tr><th>Distribuitor</th><th>Camere deservite</th><th>Echipamente distribuitor</th></tr></thead><tbody id="db"></tbody></table></div>
+  <h3 class="dh">Schemă pe camere</h3>
+  <p class="dex">Fiecare distribuitor cu camerele pe care le deservește: circuitele (tur și retur), servomotoarele de pe distribuitor și termostatul din cameră.</p>
+  <div id="sch" class="sch"></div>
+  <div class="acts cfga" style="margin-top:16px"><button id="cfgBack2" type="button">← Modifică datele</button><button class="prim" id="cfgGo2" type="button">Vezi oferta →</button></div>
+</div></section>
+</div>
+<!-- ================= PAGINA 3: OFERTA ================= -->
 <div id="pDocs" hidden><div class="wrap docsw">
   <div class="dhead"><button type="button" class="back" id="docsBack">← Înapoi la configurator</button></div>
   <div id="docl" class="docl"><p class="dex">Se încarcă…</p></div>
@@ -240,7 +259,7 @@ legend{font-weight:700;margin-bottom:8px}
 .facts span{color:var(--mute)}
 .facts b{font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-.offer{padding-block:24px 48px}
+.offer{padding-block:24px 48px}.cfga{display:flex;gap:10px;justify-content:space-between}.cfga button{flex:1;max-width:320px}.cfgd{max-width:900px;margin-bottom:8px}.cfgd .dh{margin-top:0}
 .ot{width:100%;border-collapse:collapse}
 .ot th{font-size:13px;color:var(--mute);font-weight:600;text-align:start;padding:8px;border-bottom:2px solid var(--navy)}
 .ot td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -287,7 +306,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   <div class="otot"><span>Total ofertă cu TVA</span><b id="otot">—</b></div>
   </div>
   <div class="acts">
-    <button id="back" type="button">← Modifică datele</button>
+    <button id="back" type="button">← Configurare ofertă</button>
 <button id="copy" type="button" hidden>Copiază oferta</button>
     <button class="prim" id="pdf" type="button">Vezi PDF</button>
     <button class="prim" id="xls" type="button" hidden>Descarcă Excel</button>
@@ -296,15 +315,6 @@ details li.p{list-style:none;margin-inline-start:-18px}
 </div></section>
 <section class="offer"><div class="wrap">
   <p id="msg" role="status"></p>
-  <div id="owarn" style="margin-bottom:10px"></div>
-  <h3 class="dh"><span class="hdk">Date proiect</span><span class="hmb">Date introduse</span></h3>
-  <div id="inp" class="inp"></div>
-  <h3 class="dh">Repartizare pe distribuitoare</h3>
-  <p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult <span class="maxc">12</span> circuite și 90 mp; camerele mai mari se împart pe mai multe distribuitoare.</p>
-  <div class="scroll"><table class="ot dt"><thead><tr><th>Distribuitor</th><th>Camere deservite</th><th>Echipamente distribuitor</th></tr></thead><tbody id="db"></tbody></table></div>
-  <h3 class="dh">Schemă pe camere</h3>
-  <p class="dex">Fiecare distribuitor cu camerele pe care le deservește: circuitele (tur și retur), servomotoarele de pe distribuitor și termostatul din cameră.</p>
-  <div id="sch" class="sch"></div>
   <h3 class="dh">Produse</h3>
   <div class="scroll"><table class="ot" id="ot">
     <thead><tr><th style="width:88px">Foto</th><th>Produs și date tehnice</th><th>Cant.</th><th>UM</th><th class="r">Preț unitar<br>fără TVA</th><th class="r">Valoare<br>fără TVA</th><th class="r">TVA 21%</th><th class="r">Valoare<br>cu TVA</th></tr></thead>
@@ -324,7 +334,8 @@ details li.p{list-style:none;margin-inline-start:-18px}
   .logos .wrap{padding-block:6px}.logos img{height:30px}.logos .rdx,.logos .rdx svg{height:22px}
   .top .wrap{padding-block:8px;align-items:center;flex-wrap:nowrap}.top h1{font-size:24px}.stamp{font-size:12px}
   #pDate,#pOffer{flex:1;min-height:0;display:flex;flex-direction:column}
-  #pDate[hidden],#pOffer[hidden]{display:none!important}
+  #pDate[hidden],#pOffer[hidden],#pCfg[hidden]{display:none!important}
+  #pCfg{flex:1;min-height:0;display:flex;flex-direction:column}
   .client{flex:none}.client .wrap{padding-block:8px 10px}.client h2{display:none}
   .cg{margin:0;gap:8px 12px}.cg label{font-size:12px;gap:2px}
   input,select{min-height:36px;padding:5px 9px}
@@ -553,7 +564,7 @@ function calc(){
     bins=bins.filter(b=>b.rs.length);for(const [j,b] of bins.entries())for(const p of b.rs)p.d=j+1;
     const G={l,base:D.length,a:v.a,c:v.c,autoK,man,ask:autoK>1||man,rs:v.rs.map(r=>({...r,sp:isSp(r),ds:[...new Set(pcs.filter(p=>p.i===r.i).map(p=>p.d))].sort((x,y)=>x-y),pp:pcs.filter(p=>p.i===r.i).sort((x,y)=>x.d-y.d),d:pcs.find(p=>p.i===r.i)?.d||1})),K:bins.length,tb:bins.map(b=>({a:b.a,c:b.c}))};
     if(G.ask)grp.push(G);
-    if(autoK>1)notes.push(`${LVN[l]}: ${int(v.a)} mp · ${v.c} circuite, peste limita de ${MAXA} mp sau ${MAXC} circuite pe distribuitor. Se împarte pe ${bins.length} distribuitoare. Alege gruparea camerelor la secțiunea „Distribuitoare”.`);
+    if(autoK>1)notes.push(`${LVN[l]}: ${int(v.a)} mp · ${v.c} circuite, peste limita de ${MAXA} mp sau ${MAXC} circuite pe distribuitor. Se împarte pe ${bins.length} distribuitoare. Alege gruparea camerelor la „Distribuitoare”, pe pagina „Configurare ofertă”.`);
     bins.forEach((b,j)=>{const d={l,j:j+1,n:D.length+1,k:bins.length,a:b.a,c:b.c,sz:Math.max(2,b.c),rs:b.rs,th:b.rs.filter(p=>p.t).length,sv:b.rs.reduce((s,p)=>s+(p.t?p.c:0),0),over:b.a>MAXA+1e-9||b.c>MAXC};D.push(d);if(d.over)notes.push(`${dName(d)} depășește limita: ${int(b.a)} mp · ${b.c} circuite (max. ${MAXA} mp / ${MAXC} circuite). Mută o cameră pe alt distribuitor.`)})}
   const dist=D.map(d=>d.sz);
   const N=dist.length,SC=dist.reduce((s,x)=>s+x,0),pad=n=>String(40+n).padStart(3,'0');
@@ -614,7 +625,7 @@ function placeH1(){const h=$('h1'),dk=matchMedia('(min-width:900px)').matches,lw
 function placeConcl(){const c=$('concl'),dk=matchMedia('(min-width:900px)').matches,w=$('warn'),a=document.querySelector('aside.opts');if(dk&&c.previousElementSibling!==w)w.after(c);else if(!dk&&c.parentElement!==a)a.appendChild(c)}
 function fitH1(){placeH1();placeConcl();const h=$('h1');h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>12){f-=.5;h.style.fontSize=f+'px'}}addEventListener('resize',fitH1);
 let docsDone=false;async function loadDocs(){if(docsDone)return;try{const d=await (await fetch('docs.json',{cache:'no-store'})).json();const gs=[...new Set(d.docs.map(x=>x.g||'Altele'))];$('docl').innerHTML=gs.map(g=>`<h3 class="dh">${esc(g)}</h3><div class="dgrid">${d.docs.filter(x=>(x.g||'Altele')===g).map(x=>`<article class="dcard"><a href="${esc(x.f)}" target="_blank" rel="noopener" class="dth">${x.i?`<img src="${esc(x.i)}" alt="">`:'<span>PDF</span>'}</a><div><h4>${esc(x.t)}</h4>${x.d?`<p>${esc(x.d)}</p>`:''}<div class="dact"><a class="btn" href="${esc(x.f)}" target="_blank" rel="noopener">Deschide</a><a class="btn ghost" href="${esc(x.f)}" download>Descarcă</a></div></div></article>`).join('')}</div>`).join('');docsDone=true}catch(e){$('docl').innerHTML='<p class="dex">Documentația nu s-a putut încărca.</p>'}}
-function route(){const off=location.hash==='#oferta',doc=location.hash==='#documentatie';$('pDate').hidden=off||doc;$('pOffer').hidden=!off;$('pDocs').hidden=!doc;document.body.classList.toggle('docs',doc);if(doc)loadDocs();$('h1').textContent=doc?'Documentație':off?'Ofertă încălzire în pardoseală':'Configurator încălzire în pardoseală';fitH1();if(off)scrollTo(0,0)}
+function route(){const off=location.hash==='#oferta',doc=location.hash==='#documentatie',cfg=location.hash==='#configurare';$('pDate').hidden=off||doc||cfg;$('pCfg').hidden=!cfg;$('pOffer').hidden=!off;$('pDocs').hidden=!doc;document.body.classList.toggle('docs',doc);if(doc)loadDocs();$('h1').textContent=doc?'Documentație':cfg?'Configurare ofertă':off?'Ofertă încălzire în pardoseală':'Configurator încălzire în pardoseală';fitH1();if(off||cfg)scrollTo(0,0)}
 function flash(t){$('msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('msg').textContent='',5000)}
 const loadJS=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});
 const img64={};
@@ -776,10 +787,10 @@ $('clr').onclick=()=>{undoRow=null;$('undo').hidden=true;rooms=[['parter','Camer
 document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',render));$('disc').addEventListener('input',render);
 
 for(const id of Object.values(CF))$(id).addEventListener('input',render);
-$('toOffer').onclick=()=>{location.hash='oferta'};$('docsBack').onclick=()=>{location.hash=''};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
-$('back').onclick=()=>{location.hash='date'};
+$('toOffer').onclick=()=>{location.hash='configurare'};for(const i of['cfgGo','cfgGo2'])$(i).onclick=()=>{location.hash='oferta'};for(const i of['cfgBack','cfgBack2'])$(i).onclick=()=>{location.hash='date'};$('docsBack').onclick=()=>{location.hash=''};document.querySelector('[data-go]').onclick=()=>{location.hash='configurare'};
+$('back').onclick=()=>{location.hash='configurare'};
 addEventListener('hashchange',route);
-$('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))location.hash='oferta'});
+$('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))location.hash='configurare'});
 $('ob').addEventListener('click',e=>{const b=e.target.closest('.dtb');if(!b)return;const tr=b.closest('tr'),d=tr.nextElementSibling;if(!d||!d.classList.contains('dtr'))return;const o=d.hidden;d.hidden=!o;const inl=b.nextElementSibling;if(inl)inl.hidden=!o;b.setAttribute('aria-expanded',o);tr.classList.toggle('prow-open',o)});
 $('grpbox').addEventListener('change',e=>{const t=e.target.closest('[data-gi]');if(!t)return;const i=+t.dataset.gi,l=rooms[i][0];for(const g of last.grp.filter(g=>g.l===l))for(const r of g.rs)if(!r.sp&&!(+rooms[r.i][3]))rooms[r.i][3]=r.d;rooms[i][3]=+t.value;render()});
 $('grpbox').addEventListener('click',e=>{const b=e.target.closest('[data-auto]');if(!b)return;for(const r of rooms)if(r[0]===b.dataset.auto)r[3]='';render()});narrow.addEventListener?.('change',()=>{drawRooms();render()});
