@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797494116';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797494547';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -283,7 +283,7 @@ details li.p{list-style:none;margin-inline-start:-18px}
   </div>
   <div class="acts">
     <button id="back" type="button">← Modifică datele</button>
-    <button id="copy" type="button">Copiază oferta</button>
+<button id="copy" type="button" hidden>Copiază oferta</button>
     <button class="prim" id="pdf" type="button">Vezi PDF</button>
     <button class="prim" id="xls" type="button" hidden>Descarcă Excel</button>
   </div>
@@ -426,6 +426,7 @@ body.docs .kpis,body.docs .go,body.docs .client{display:none!important}
 @media (min-width:900px){.ohd .ocfg{grid-column:1/-1;grid-row:2;margin:4px 0 0}.ocfg fieldset>legend{float:left;height:38px;display:flex;align-items:center;width:auto;margin-right:12px}.ocfg fieldset>.rate{margin-left:0;clear:both}}
 @media(max-width:899px){.ocfg{flex-direction:column;gap:12px}}
 .need{display:block;font-size:12px;font-weight:600;color:#9a5b00;margin-top:3px}
+.acts #copy{display:none!important}.acts #back{grid-column:1/-1}
 </style>
 <script>
 {
