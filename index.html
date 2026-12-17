@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797453926';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797484399';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -285,6 +285,9 @@ details li.p{list-style:none;margin-inline-start:-18px}
   <h3 class="dh">Repartizare pe distribuitoare</h3>
   <p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; camerele mai mari se împart pe mai multe distribuitoare.</p>
   <div class="scroll"><table class="ot dt"><thead><tr><th>Distribuitor</th><th>Camere deservite</th><th>Echipamente distribuitor</th></tr></thead><tbody id="db"></tbody></table></div>
+  <h3 class="dh">Schemă pe camere</h3>
+  <p class="dex">Fiecare distribuitor cu camerele pe care le deservește: circuitele (tur și retur), servomotoarele de pe distribuitor și termostatul din cameră.</p>
+  <div id="sch" class="sch"></div>
   <h3 class="dh">Produse</h3>
   <div class="scroll"><table class="ot" id="ot">
     <thead><tr><th style="width:88px">Foto</th><th>Produs și date tehnice</th><th>Cant.</th><th>UM</th><th class="r">Preț unitar<br>fără TVA</th><th class="r">Valoare<br>fără TVA</th><th class="r">TVA 21%</th><th class="r">Valoare<br>cu TVA</th></tr></thead>
@@ -385,6 +388,9 @@ details>summary{color:var(--gtx)!important;background:var(--gbg);border:1px soli
 @media (min-width:900px){main.wrap>section>.concl{margin-top:10px;flex:none;padding:8px 14px}main.wrap>section>.concl .ch{margin-bottom:2px}main.wrap>section>.concl .cg2{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px 12px}main.wrap>section>.concl .cg2 b{font-size:20px}}
 @media (min-width:900px){main.wrap>section>.concl .ch,main.wrap>section>.concl .cg2{display:none}main.wrap>section>.concl:not(:has(.cn)){display:none}main.wrap>section>.concl{border:0;padding:0}}
 @media (min-width:900px){.kpis .k b{white-space:nowrap}}@media (min-width:900px) and (max-width:1200px){.kpis .k b{font-size:18px}.kpis .k{padding-inline:10px}}
+.sch{display:grid;gap:14px;margin-bottom:6px}.schd{border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}.schd svg{display:block;width:100%;height:auto;min-width:560px}
+.slg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mute)}.slg span{display:inline-flex;align-items:center;gap:6px}.slg i{display:inline-block;width:18px;height:4px;border-radius:2px}.slg i.sv{width:10px;height:8px;background:var(--navy)}.slg i.th{width:auto;height:auto;font-style:normal;font-size:10px;font-weight:700;color:var(--gtx);background:var(--gbg);border:1px solid var(--gtx);border-radius:4px;padding:1px 3px}
+@media(max-width:700px){.schd{padding:6px}.schd svg{min-width:0}}
 </style>
 <script>
 {
@@ -398,6 +404,37 @@ const dName=d=>`${LVN[d.l]} · Distribuitor D${d.n}`;
 const dKit=d=>`KIT-R553FZY${String(40+d.sz).padStart(3,'0')}${document.querySelector('input[name=pump]:checked').value==='da'?'-P':''}`;
 const dCas=d=>d.sz<=6?'R500Y223':d.sz<=10?'R500Y224':'R500Y225';
 const dEq=d=>[[dKit(d),1],[dCas(d),1],['K494AY001',d.th],['R473X221',d.sv],['PM100Y011',d.sv>0?1:0]].filter(x=>x[1]>0);
+const schSVG=(d,pdf)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8',line:'#8a94a3',nav:'#1f2a3a',red:'#d23a3a',blue:'#2f6fd0',grn:'#0f6e56',gbg:'#e8f5ef',flr:'#fbfaf7'}:{ink:'var(--ink)',mute:'var(--mute)',box:'var(--soft)',line:'var(--mute)',nav:'var(--navy)',red:'#d23a3a',blue:'#3b7be0',grn:'var(--gtx)',gbg:'var(--gbg)',flr:'var(--bg)'};
+ const X=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;'),F=pdf?'Roboto':'inherit';
+ const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" style="fill:${o.c||P.ink};font-size:${o.s||12}px;font-weight:${o.b?700:400};font-family:${F}"${o.a?` text-anchor="${o.a}"`:''}>${X(t)}</text>`;
+ const R=(x,y,w,h,f,st,r=8,sw=1.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" style="fill:${f};stroke:${st};stroke-width:${sw}"/>`;
+ const L=(x1,y1,x2,y2,c,w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w};stroke-linecap:round"/>`;
+ const PL=(pts,c,w)=>`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round"/>`;
+ const S=40,PI=0.1,pp=PI*S; // 40 px = 1 m; pas 10 cm = 4 px
+ const ring=(w,h,o0)=>{const pts=[];let o=o0,first=true;while(w-2*o>2*pp&&h-2*o>2*pp){const Lx=o,Rx=w-o,Ty=o,By=h-o;if(first){pts.push([Lx,By]);first=false}pts.push([Lx,Ty],[Rx,Ty],[Rx,By],[Math.min(o+2*pp,Rx),By]);o+=2*pp}return pts};
+ const coil=(x0,y0,w,h)=>{const a=ring(w,h,pp/2),b=ring(w,h,pp*1.5);if(!a.length)return'';const sh=q=>[x0+q[0],y0+q[1]];const A=a.map(sh),B=b.map(sh);
+   let o=PL([[x0,A[0][1]],...A],P.red,1.1);if(B.length){o+=PL([[x0,B[0][1]],...B],P.blue,1.1)+PL([A[A.length-1],B[B.length-1]],P.red,1.1)}return o};
+ const G=14,RX=300;const rows=d.rs.map(p=>{const n=Math.max(1,p.c),rw=Math.sqrt(p.a*1.3),rh=p.a/rw;return{p,n,rw,rh,pw:rw*S,ph:rh*S}});
+ let y=0;rows.forEach(r=>{r.h=Math.max(r.ph+16,96);r.y=y;y+=r.h+G});const H=Math.max(y-G,150);const W=Math.max(760,RX+30+Math.max(...rows.map(r=>r.pw))+240);
+ let o='';
+ o+=R(0,0,190,H,P.box,P.nav,10)+T(12,22,dName(d),{b:1,s:13})+T(12,42,`Kit ${d.sz} circuite`,{s:11.5})+T(12,56,dKit(d),{c:P.mute,s:10.5})+T(12,76,'Casetă',{s:11.5})+T(12,90,dCas(d),{c:P.mute,s:10.5});
+ if(d.sv)o+=T(12,110,'Modul comandă',{s:11.5})+T(12,124,'PM100Y011',{c:P.mute,s:10.5});
+ o+=T(12,H-12,`${d.c} circ. · ${mp(d.a)}`,{b:1,s:11.5});
+ o+=L(200,6,200,H-6,P.red,4)+L(212,6,212,H-6,P.blue,4);
+ for(const r of rows){const {p,n}=r,x0=RX+30,y0=r.y+(r.h-r.ph)/2,sh=r.ph/n;
+  // pereți cameră
+  o+=`<rect x="${x0}" y="${y0}" width="${r.pw.toFixed(1)}" height="${r.ph.toFixed(1)}" style="fill:${P.flr};stroke:${P.ink};stroke-width:2.4"/>`;
+  for(let j=0;j<n;j++){const sy=y0+j*sh;if(j)o+=`<line x1="${x0}" y1="${sy}" x2="${x0+r.pw}" y2="${sy}" style="stroke:${P.line};stroke-width:.6;stroke-dasharray:3 3"/>`;
+   o+=coil(x0,sy,r.pw,sh);
+   const ya=sy+sh-pp/2,yb=sy+sh-pp*1.5;o+=L(212,yb,x0,yb,P.blue,1.2)+L(200,ya,x0,ya,P.red,1.2);
+   if(p.t)o+=`<rect x="${222+(j%2)*14}" y="${(ya+yb)/2-4}" width="10" height="8" rx="2" style="fill:${P.nav}"/>`}
+  if(p.t){const tx=x0+r.pw-30,ty=y0+6;o+=R(tx,ty,24,18,P.gbg,P.grn,4)+T(tx+12,ty+13,'°C',{c:P.grn,b:1,s:9.5,a:'middle'})}
+  const ix=x0+r.pw+18;o+=T(ix,y0+16,p.n,{b:1,s:13.5})+T(ix,y0+34,`${mp(p.a)} · ${n} ${n===1?'circuit':'circuite'}`,{c:P.mute,s:11.5})+T(ix,y0+50,`~${Math.round(p.a*10)} ml țeavă, pas 10 cm`,{c:P.mute,s:11.5});
+  o+=T(ix,y0+68,p.t?`${n} ${n===1?'servomotor':'servomotoare'} R473X221`:'Fără termostat',{s:11});if(p.t)o+=T(ix,y0+84,'Termostat K494AY001',{s:11})}
+ // scară 1 m
+ o+=L(RX+30,H-4,RX+30+S,H-4,P.ink,1.4)+L(RX+30,H-8,RX+30,H,P.ink,1.4)+L(RX+30+S,H-8,RX+30+S,H,P.ink,1.4)+T(RX+30+S+6,H-1,'1 m',{c:P.mute,s:10});
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.toFixed(0)} ${H+4}" width="${W.toFixed(0)}" height="${H+4}" role="img" aria-label="Schemă ${X(dName(d))}">${o}</svg>`};
+const schLegend='<div class="slg"><span><i style="background:#d23a3a"></i>tur</span><span><i style="background:#3b7be0"></i>retur</span><span><i class="sv"></i>servomotor</span><span><i class="th">°C</i>termostat</span></div>';
 const dRooms=d=>d.rs.map(p=>`${p.n}: ${p.c} circ. · ${mp(p.a)}${p.t?' · termostat':''}`).join('; ')+` — Total: ${d.c} circ. · ${mp(d.a)} · ${d.th} termostate · ${d.sv} servomotoare`;
 const LVN={'demisol':'Demisol','parter':'Parter','etaj 1':'Etaj 1','etaj 2':'Etaj 2','etaj 3':'Etaj 3','mansarda':'Mansardă'};
 const LVS=LVN;
@@ -493,6 +530,7 @@ function render(){
   const fb=(t,rows)=>`<div class="fbox"><h4>${t}</h4><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
   $('facts').innerHTML=fb('Date client',[...(cliRows().length?cliRows():[['Client','—']]),['Data ofertei',today()]])+fb('Date proiect',[['Suprafață',mp(r.A)],['Circuite',r.C],['Țeavă',int(r.T)+' ml'],['Termostate',r.TH],['Servomotoare',r.SV],['Distribuitoare',r.N],['Sistem',sysTxt()],['Kit distribuitor',modeTxt()]]);
   const prod=(c,q)=>{const it=meta.items.find(x=>x.c===c)||{n:c},im=cat[c]?.i;return `<div class="dp">${im?`<img class="dpi" src="${esc(im)}" alt="">`:''}<div><span class="pn">${esc(it.n)}</span><span class="pc">${esc(c)}</span></div><b class="dq">${q} ${esc(it.u||'buc')}</b></div>`};
+  $('sch').innerHTML=schLegend+r.D.map(d=>`<div class="schd">${schSVG(d)}</div>`).join('');
   $('db').innerHTML=r.D.map(d=>`<tr><td><b>${esc(dName(d))}</b></td><td><table class="rt"><thead><tr><th>Cameră</th><th>Termostat</th><th>Circuite</th><th>Suprafață</th></tr></thead><tbody>${d.rs.map(p=>`<tr><td>${esc(p.n)}</td><td>${p.t?'da':'—'}</td><td>${p.c}</td><td>${esc(mp(p.a))}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total distribuitor</td><td>${d.th}</td><td>${d.c}${d.sz>d.c?` <span class="pc" style="display:inline">(kit ${d.sz})</span>`:''}</td><td>${esc(mp(d.a))}</td></tr></tfoot></table></td><td>${dEq(d).map(([c,q])=>prod(c,q)).join('')}</td></tr>`).join('')||'<tr><td colspan="5" class="pc">—</td></tr>';
   $('ob').innerHTML=r.gOrder.map(g=>{const gT=gTot(r.groups[g]);const sub=r.groups[g].reduce((s,[it,n])=>s+(it.p||0)*n,0);
     return `<tr class="g"><td colspan="5">${esc(g)}</td><td class="r gn">${ron(gT.n)}</td><td class="r gv">${ron(gT.v)}</td><td class="r gg">${ron(gT.t)}</td></tr>`+r.groups[g].map(([it,n])=>{const c=cat[it.c]||{};const t=c.t||[];
@@ -554,7 +592,10 @@ async function makePDF(){
       {text:'Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; camerele mai mari se împart pe mai multe distribuitoare.',fontSize:8,color:'#5b6472',margin:[0,0,0,4]},
       {table:{headerRows:1,widths:[85,215,'*'],body:[[{text:'Distribuitor',style:'th'},{text:'Camere deservite',style:'th'},{text:'Echipamente distribuitor',style:'th'}],...r.D.map(d=>[{text:dName(d),bold:true},{table:{widths:['*',40,34,40],body:[[{text:'Cameră',color:'#5b6472',fontSize:7.5},{text:'Termostat',color:'#5b6472',fontSize:7.5,alignment:'center'},{text:'Circuite',color:'#5b6472',fontSize:7.5,alignment:'right'},{text:'Suprafață',color:'#5b6472',fontSize:7.5,alignment:'right'}],...d.rs.map(p=>[p.n,{text:p.t?'da':'—',alignment:'center'},{text:String(p.c),alignment:'right'},{text:mp(p.a),alignment:'right'}]),[{text:'Total distribuitor',bold:true},{text:String(d.th),bold:true,alignment:'center'},{text:String(d.c)+(d.sz>d.c?` (kit ${d.sz})`:''),bold:true,alignment:'right'},{text:mp(d.a),bold:true,alignment:'right'}]]},layout:{hLineWidth:(i,n)=>i===1?0.5:(i===n.table.body.length-1?1:0),hLineColor:(i)=>i===1?'#d9dee5':NAVY,vLineWidth:()=>0,paddingLeft:()=>0,paddingRight:()=>3,paddingTop:()=>1.5,paddingBottom:()=>1.5}},{stack:dEq(d).map(([c,q])=>{const it=meta.items.find(x=>x.c===c)||{n:c},im=cat[c]?.i;return {columns:[im&&pics[im]?{image:pics[im],fit:[24,24],width:26}:{text:'',width:26},{stack:[{text:it.n,fontSize:7.5},{text:c,fontSize:7,color:'#5b6472'}],width:'*'},{text:q+' '+(it.u||'buc'),bold:true,fontSize:8,width:32,alignment:'right',noWrap:true}],columnGap:4,margin:[0,0,0,3]}})}])]},
         layout:{hLineWidth:(i)=>i===1?1.5:0.5,hLineColor:(i)=>i===1?NAVY:'#d9dee5',vLineWidth:()=>0,paddingTop:()=>4,paddingBottom:()=>4}},
-      {text:'Produse',bold:true,fontSize:11,margin:[0,14,0,4]},
+      {text:'Schemă pe camere',bold:true,fontSize:11,margin:[0,14,0,4],pageBreak:'before'},
+      {text:'Fiecare distribuitor cu camerele deservite, desenate la scară: țeava în melc cu pas de 10 cm (roșu tur, albastru retur), servomotoarele pe distribuitor și termostatul din cameră.',fontSize:8,color:'#5b6472',margin:[0,0,0,6]},
+      ...r.D.map(d=>({svg:schSVG(d,true),fit:[515,690],margin:[0,0,0,12],unbreakable:true})),
+      {text:'Produse',bold:true,fontSize:11,margin:[0,14,0,4],pageBreak:'before'},
       {table:{headerRows:1,widths:[36,'*',22,26,50,54,46,56],body},
         layout:{hLineWidth:(i,n)=>i===1?1.5:0.5,hLineColor:(i)=>i===1?NAVY:'#d9dee5',vLineWidth:()=>0,paddingTop:()=>5,paddingBottom:()=>5}},
       {columns:[{text:''},{width:200,table:{widths:['*'],body:[[{stack:[{columns:[{text:'Total fără TVA',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totN),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}]},{columns:[{text:'TVA 21%',fontSize:8.5,color:'#0f6e56'},{text:ron(r.totV),fontSize:8.5,bold:true,color:'#0f6e56',alignment:'right'}],margin:[0,2,0,6]},{text:'TOTAL CU TVA',fontSize:8,bold:true,color:'#0f6e56',alignment:'right'},{text:ron(r.tot),fontSize:18,bold:true,color:'#0f6e56',alignment:'right'}],fillColor:'#e8f5ef',margin:[10,8,10,8]}]]},layout:'noBorders'}],margin:[0,12,0,0]},
