@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797491332';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797491469';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -214,9 +214,9 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="pump" value="nu"><span>Kit distribuitor fără grup de amestec, complet echipat</span></label>
   </div></fieldset>
   <fieldset><legend>Monedă ofertă</legend><div class="seg">
-    <label><input type="radio" name="cur" value="RON" checked><span>RON (lei)</span></label>
+    <label><input type="radio" name="cur" value="RON" checked><span>RON</span></label>
     <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
-  </div><label class="rate">Curs BNR EUR <input id="bnr" inputmode="decimal" autocomplete="off"> <small id="bnrd"></small><span>+ 1% = <b id="rk">—</b> lei/EUR</span></label></fieldset>
+  </div><p class="rate">Curs BNR EUR <b id="bnr">—</b> <small id="bnrd"></small><span>+ 1% = <b id="rk">—</b> lei/EUR</span></p></fieldset>
   <div><legend>Distribuitoare</legend><p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; peste aceste limite camerele se împart pe mai multe distribuitoare.</p><div class="lv" id="lv"></div><div id="grpbox"></div></div>
   <div class="concl" id="concl" aria-live="polite"></div>
 </aside>
@@ -459,20 +459,21 @@ const K='radox-pardoseala-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let CUR='RON',BNR=0,BNRD='',ITEMS=[];const curTxt=()=>KF()?`1 EUR = ${KF().toLocaleString('ro-RO',{minimumFractionDigits:4})} lei (curs BNR ${BNR.toLocaleString('ro-RO',{minimumFractionDigits:4})}${BNRD?' din '+new Date(BNRD+'T12:00:00').toLocaleDateString('ro-RO'):''} + 1%)`:'—';const KF=()=>Math.round(BNR*1.01*10000)/10000;const CURL=()=>CUR==='EUR'?'EUR':'lei';
 const ron=v=>v.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+(CUR==='EUR'?' EUR':' lei');
-function reprice(){CUR=opt('cur');const k=KF();ITEMS=meta.items.map(i=>({...i,p:i.p&&CUR==='EUR'&&k?Math.round(i.p/k*100)/100:i.p}));$('rk').textContent=k?k.toLocaleString('ro-RO',{minimumFractionDigits:4}):'—'}
+async function loadList(){try{await loadJS(LIB.xls);const b=await (await fetch('lista-preturi.xlsx',{cache:'no-store'})).arrayBuffer();const wb=new ExcelJS.Workbook();await wb.xlsx.load(b);const ws=wb.worksheets[0],m={};ws.eachRow((row,n)=>{if(n<5)return;const c=String(row.getCell(1).value||'').trim(),pv=row.getCell(4).value,q=row.getCell(6).value;const pr=typeof pv==='object'&&pv?pv.result:pv;if(c&&typeof pr==='number'&&pr>0)m[c]=pr*(typeof q==='number'&&q>0?q:1)});return m}catch(e){console.error('LISTA',e);return null}}
+function reprice(){CUR=opt('cur');const k=KF();ITEMS=meta.items.map(i=>{let p=i.p;if(i.e!=null){const net=CUR==='EUR'?Math.round(i.e*100)/100:(k?Math.round(i.e*k*100)/100:0);p=net?Math.round(net*(1+VAT)*100)/100:null}else if(p&&CUR==='EUR')p=k?Math.round(p/k*100)/100:null;return{...i,p}});$('rk').textContent=k?k.toLocaleString('ro-RO',{minimumFractionDigits:4}):'—'}
 const int=v=>Math.round(v).toLocaleString('ro-RO');
 const mp=v=>v.toLocaleString('ro-RO',{maximumFractionDigits:1})+' mp';
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>0?n:0};
 const $=id=>document.getElementById(id);
 const opt=n=>document.querySelector(`input[name=${n}]:checked`).value;
-function setBnr(){$('bnr').value=BNR?BNR.toLocaleString('ro-RO',{minimumFractionDigits:4}):'';$('bnrd').textContent=BNRD?'din '+new Date(BNRD+'T12:00:00').toLocaleDateString('ro-RO'):''}
+function setBnr(){$('bnr').textContent=BNR?BNR.toLocaleString('ro-RO',{minimumFractionDigits:4}):'';$('bnrd').textContent=BNRD?'din '+new Date(BNRD+'T12:00:00').toLocaleDateString('ro-RO'):''}
 const CF={n:'cN',p:'cP',t:'cT',e:'cE'};
 const CL=()=>Object.fromEntries(Object.entries(CF).map(([k,id])=>[k,$(id).value.trim()]));
 const cliRows=()=>{const c=CL();return [['Client',c.n],['Proiect',c.p],['Telefon',c.t],['E-mail',c.e]].filter(x=>x[1])};
 let meta=null,cat={},rooms=[],undoRow=null,last=null,dl=null;
 
 function load(){try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.rooms)){rooms=s.rooms.map(r=>r.length>=4?[r[0],r[1],(num(r[2])*num(r[3]))?+(num(r[2])*num(r[3])).toFixed(2):'']:r).map(r=>[LVMIG(r[0]),r[1],r[2]]);if(s.v>=2)rooms=s.rooms;for(const k of['sys','pump','cur']){const e=document.querySelector(`input[name=${k}][value="${s[k]}"]`);if(e)e.checked=true}const c=typeof s.cl==='string'?{n:s.cl}:(s.cl||{});for(const [k,id] of Object.entries(CF))$(id).value=c[k]||'';return}}catch(e){}rooms=DEMO.map(r=>[...r])}
-function save(){try{localStorage.setItem(K,JSON.stringify({v:2,rooms,cl:CL(),sys:opt('sys'),pump:opt('pump'),cur:opt('cur'),bnr:BNR,bnrd:BNRD}))}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify({v:2,rooms,cl:CL(),sys:opt('sys'),pump:opt('pump'),cur:opt('cur')}))}catch(e){}}
 
 function drawRooms(){
   if(typeof cbClose==='function')try{cbClose()}catch(e){}
@@ -726,7 +727,7 @@ $('add').onclick=()=>{rooms.push([rooms.at(-1)?.[0]||'parter','Camera '+(rooms.l
 $('demo').onclick=()=>{rooms=DEMO.map(r=>[...r]);drawRooms();render()};
 $('clr').onclick=()=>{undoRow=null;$('undo').hidden=true;rooms=[['parter','Camera 1','']];drawRooms();render()};
 document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',render));
-$('bnr').addEventListener('change',()=>{const v=parseFloat($('bnr').value.replace(',','.'));if(v>1&&v<20){BNR=v;BNRD=new Date().toISOString().slice(0,10)}setBnr();render()});
+
 for(const id of Object.values(CF))$(id).addEventListener('input',render);
 $('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
 $('back').onclick=()=>{location.hash='date'};
@@ -739,7 +740,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(offerText())
 $('pdf').onclick=previewPDF;$('pvclose').onclick=closePV;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)closePV()});
 $('pvsave').onclick=async()=>{if(!pvBlob||!dl)return;try{await dl.save({filename:pvName,data:pvBlob});$('pvinfo').textContent='PDF salvat.'}catch(e){$('pvinfo').textContent='Salvarea a fost anulată.'}};$('xls').onclick=()=>exportFile('xls');
 
-Promise.all([fetch('prices.json').then(r=>r.json()),fetch('catalog.json').then(r=>r.json()).catch(()=>({})),fetch('rate.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]).then(([d,c,rt])=>{meta=d;cat=c;if(rt&&rt.eur){BNR=rt.eur;BNRD=rt.date}try{const st=JSON.parse(localStorage.getItem(K)||'{}');if(st.bnr&&st.bnrd&&(!BNRD||st.bnrd>=BNRD)){BNR=st.bnr;BNRD=st.bnrd}}catch(e){}setBnr();
+Promise.all([fetch('prices.json').then(r=>r.json()),fetch('catalog.json').then(r=>r.json()).catch(()=>({})),fetch('rate.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null),loadList()]).then(([d,c,rt,lst])=>{meta=d;cat=c;if(lst)for(const i of meta.items){const v=lst[i.c];if(v!=null)i.e=v}if(rt&&rt.eur){BNR=rt.eur;BNRD=rt.date}setBnr();
   const dt=new Date(d.updated+'T12:00:00').toLocaleDateString('ro-RO');
   load();drawRooms();render();route();
 }).catch(e=>{console.error('INIT',e&&e.stack||e);$('ob').innerHTML='<tr><td colspan="7"><div class="empty">Lista de prețuri nu s-a putut încărca. Reîncarcă pagina.</div></td></tr>'});
