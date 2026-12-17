@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797490587';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797490880';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -418,11 +418,11 @@ const schSVG=(d,pdf,ki)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8
  const PL=(pts,c,w)=>`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round"/>`;
  const RP=(pts,c,w,rad)=>{const f=v=>v.toFixed(1);let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;for(let i=1;i<pts.length;i++){const B=pts[i];if(i===pts.length-1){d+=` L${f(B[0])} ${f(B[1])}`;break}const A=pts[i-1],C=pts[i+1];const l1=Math.hypot(B[0]-A[0],B[1]-A[1]),l2=Math.hypot(C[0]-B[0],C[1]-B[1]);if(!l1||!l2){continue}const r=Math.min(rad,l1/2,l2/2);const p1=[B[0]-(B[0]-A[0])/l1*r,B[1]-(B[1]-A[1])/l1*r],p2=[B[0]+(C[0]-B[0])/l2*r,B[1]+(C[1]-B[1])/l2*r];d+=` L${f(p1[0])} ${f(p1[1])} Q${f(B[0])} ${f(B[1])} ${f(p2[0])} ${f(p2[1])}`}return `<path d="${d}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round"/>`};
  const S=40,PI=0.1,pp=PI*S; // 40 px = 1 m; pas 10 cm = 4 px
- const ring=(w,h,o0)=>{const pts=[];let o=o0,first=true;while(w-2*o>2*pp&&h-2*o>2*pp){const Lx=o,Rx=w-o,Ty=o,By=h-o;if(first){pts.push([Lx,By]);first=false}pts.push([Lx,Ty],[Rx,Ty],[Rx,By],[Math.min(o+2*pp,Rx),By]);o+=2*pp}return pts};
- const coil=(x0,y0,w,h)=>{const a=ring(w,h,pp/2),b=ring(w,h,pp*1.5);if(!a.length)return'';const sh=q=>[x0+q[0],y0+q[1]];const A=a.map(sh),B=b.map(sh);
-   const rr=pp*0.9;let o=RP([[x0-1,A[0][1]],...A],P.red,1.1,rr);if(B.length){o+=RP([[x0-1,B[0][1]],...B],P.blue,1.1,rr);const a=A[A.length-1],b=B[B.length-1],ru=Math.abs(a[1]-b[1])/2||pp/2,sw=b[1]<a[1]?1:0;o+=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${ru.toFixed(2)} ${ru.toFixed(2)} 0 0 ${sw} ${a[0].toFixed(1)} ${b[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" style="fill:none;stroke:${P.red};stroke-width:1.1;stroke-linecap:round"/>`}return o};
+ const ring=(w,h,o0,s0)=>{const pts=[];let o=o0,S=s0;while(w-2*o>=2*pp&&(h-o)-(S+2*pp)>=0){const Lx=o,Rx=w-o,Ty=o,By=h-o;pts.push([Lx,S],[Lx,Ty],[Rx,Ty],[Rx,By],[Lx,By],[Lx,S+2*pp]);o+=2*pp;S+=2*pp}return pts};
+ const coil=(x0,y0,w,h)=>{const sh=q=>[x0+q[0],y0+q[1]];const A=ring(w,h,pp/2,pp*2.5).map(sh),B=ring(w,h,pp*1.5,pp*3.5).map(sh);if(!A.length)return'';const rr=pp*0.9;
+   let o=RP([[x0-1,A[0][1]],...A],P.red,1.1,rr);if(B.length){o+=RP([[x0-1,B[0][1]],...B],P.blue,1.1,rr);const a=A[A.length-1],b=B[B.length-1];const xe=Math.max(Math.max(a[0],b[0])+pp,x0+w-(b[0]-x0)-pp);o+=RP([a,[xe,a[1]],[xe,b[1]],b].filter((q,k,arr)=>!k||q[0]!==arr[k-1][0]||q[1]!==arr[k-1][1]),P.red,1.1,pp/2)}return o};
  // Geometria se desenează în coordonate „verticale” și se transpune (x↔y); textele și poza se pun direct în coordonatele finale.
- const G=16,RX=160;const rows=d.rs.map(p=>{const n=Math.max(1,p.c),rw=Math.sqrt(p.a*1.3),rh=p.a/rw;return{p,n,rw,rh,pw:rw*S,ph:rh*S}});
+ const G=16,RX=160;const rows=d.rs.map(p=>{const n=Math.max(1,p.c),rl=Math.sqrt(p.a*1.3),rs=p.a/rl;return{p,n,pw:rs*S,ph:rl*S}});
  let y=0;rows.forEach(r=>{r.h=Math.max(r.ph+8,165);r.y=y;y+=r.h+G});const H=Math.max(y-G,600);
  const maxPw=Math.max(...rows.map(r=>r.pw));const HF=RX+30+maxPw+96;
  let g='',t='';const im=ki||cat[dKit(d)]?.i;
@@ -436,8 +436,8 @@ const schSVG=(d,pdf,ki)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8
   g+=`<rect x="${x0}" y="${y0}" width="${r.pw.toFixed(1)}" height="${r.ph.toFixed(1)}" style="fill:${P.flr};stroke:${P.ink};stroke-width:2.4"/>`;
   for(let j=0;j<n;j++){const sy=y0+j*sh;if(j)g+=`<line x1="${x0}" y1="${sy}" x2="${x0+r.pw}" y2="${sy}" style="stroke:${P.line};stroke-width:.6;stroke-dasharray:3 3"/>`;
    g+=coil(x0,sy,r.pw,sh);
-   const ya=sy+sh-pp/2,yb=sy+sh-pp*1.5;g+=RP([[140,yb-14],[140,yb],[x0,yb]],P.blue,1.4,8)+RP([[128,ya-14],[128,ya],[x0,ya]],P.red,1.4,8);
-   cn++;t+=T(yb-3,176,'C'+cn,{c:P.mute,s:9.5,b:1,a:'end'});
+   const ya=sy+pp*2.5,yb=sy+pp*3.5;g+=RP([[140,yb-14],[140,yb],[x0,yb]],P.blue,1.4,8)+RP([[128,ya-14],[128,ya],[x0,ya]],P.red,1.4,8);
+   cn++;t+=T(ya-4,176,'C'+cn,{c:P.mute,s:9.5,b:1,a:'end'});
    if(p.t)g+=`<rect x="${150+(j%2)*12}" y="${(ya+yb)/2-4}" width="10" height="8" rx="2" style="fill:${P.nav}"/>`}
   if(p.t){const tx=x0+r.pw-30,ty=y0+6;g+=R(tx,ty,24,18,P.gbg,P.grn,4);t+=T(ty+9,tx+16,'°C',{c:P.grn,b:1,s:9.5,a:'middle'})}
   const ix=y0,iy=x0+r.pw+18;t+=T(ix,iy,p.n,{b:1,s:13})+T(ix,iy+16,`${mp(p.a)} · ${n} ${n===1?'circuit':'circuite'}`,{c:P.mute,s:11.5})+T(ix,iy+30,`~${Math.round(p.a*10)} ml țeavă, pas 10 cm`,{c:P.mute,s:11.5});
