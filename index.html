@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797493025';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797493122';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -85,6 +85,7 @@ html{scroll-padding-top:70px}
 </style>
 <div class="logos"><div class="wrap">
   <img src="giacomini.png" alt="Giacomini">
+  <a class="doclink" href="#documentatie">Documentație</a>
   <div class="rdx" role="img" aria-label="Radox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1181 226" fill-rule="evenodd"><path fill="#e30613" d="M832 0c28,0 53,10 73,27l-145 0c20,-17 45,-27 73,-27zm85 38c6,6 10,13 15,21l-198 0c4,-7 9,-14 15,-21l169 0zm20 32c3,7 5,14 6,21l-221 0c1,-7 3,-14 6,-21l209 0zm8 32c0,3 0,7 0,10 0,4 0,7 0,11l-225 0c0,-3 0,-7 0,-11 0,-3 0,-7 0,-10l225 0zm-2 32c-1,7 -4,14 -6,21l-209 0c-3,-7 -5,-14 -6,-21l221 0zm-12 32c-4,7 -9,14 -15,21l-168 0c-6,-6 -11,-13 -15,-21l198 0zm-27 32c-20,16 -45,26 -72,26 -27,0 -53,-10 -72,-26l144 0z"/><path fill="currentColor" d="M964 33l47 0 61 57 61 -57 47 0 -85 79 85 79 -47 0 -61 -57 -61 57 -47 0 85 -79 -85 -79zm-964 0l126 0c32,0 57,26 57,57 0,23 -13,43 -33,52l33 50 -33 0 -29 -45 -88 0 0 45 -33 0 0 -159zm33 30l0 54 91 0 0 0c15,0 27,-12 27,-27 0,-15 -12,-27 -27,-27l-91 0zm362 98l-110 0 -17 31 -37 0 90 -159 39 0 90 159 -37 0 -17 -31zm-17 -30l-38 -67 -38 67 76 0zm118 -98l140 0c32,0 57,26 57,57l0 45c0,32 -26,57 -57,57 -47,0 -93,0 -140,0l0 -159zm164 102l0 -45c0,-15 -12,-27 -27,-27l-104 0 0 98 104 0c15,0 27,-12 27,-27z"/></svg></div>
 </div></div>
 <header class="top"><div class="wrap">
@@ -213,11 +214,6 @@ legend{font-weight:700;margin-bottom:8px}
     <label><input type="radio" name="pump" value="da" checked><span>Kit distribuitor cu grup de amestec, complet echipat</span></label>
     <label><input type="radio" name="pump" value="nu"><span>Kit distribuitor fără grup de amestec, complet echipat</span></label>
   </div></fieldset>
-  <fieldset><legend>Monedă ofertă</legend><div class="seg">
-    <label><input type="radio" name="cur" value="RON" checked><span>RON</span></label>
-    <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
-  </div><p class="rate">Curs de facturare: <b id="rk">—</b> lei/EUR<span id="bnr" hidden></span><span id="bnrd" hidden></span></p></fieldset>
-  <fieldset><legend>Discount</legend><div class="disc"><input id="disc" type="number" min="0" max="90" step="0.5" inputmode="decimal" value="0" aria-label="Discount la prețul de listă, procente"><span>% la prețul de listă</span></div></fieldset>
   <div><legend>Distribuitoare</legend><p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; peste aceste limite camerele se împart pe mai multe distribuitoare.</p><div class="lv" id="lv"></div><div id="grpbox"></div></div>
   <div class="concl" id="concl" aria-live="polite"></div>
 </aside>
@@ -228,6 +224,10 @@ legend{font-weight:700;margin-bottom:8px}
 </div>
 
 <!-- ================= PAGINA 2: OFERTA ================= -->
+<div id="pDocs" hidden><div class="wrap docsw">
+  <div class="dhead"><button type="button" class="back" id="docsBack">← Înapoi la configurator</button></div>
+  <div id="docl" class="docl"><p class="dex">Se încarcă…</p></div>
+</div></div>
 <div id="pOffer" hidden>
 <style>
 .ohd{background:var(--soft);border-bottom:1px solid var(--line)}
@@ -274,6 +274,13 @@ details li.p{list-style:none;margin-inline-start:-18px}
 @media(max-width:700px){.ot thead{display:none}.ot tr:not(.g){display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.ot tr:not(.g) td{border:0;padding:0}.ot tr:not(.g) td:first-child{grid-row:1/span 12;grid-column:1}.ot tr:not(.g) td:not(:first-child){grid-column:2}.ot td.v{border-top:1px dashed var(--line)!important;padding-top:3px!important}.ot td.q::before{content:"Cantitate: ";color:var(--mute)}.ot td.pu::before{content:"Preț unitar fără TVA: ";color:var(--mute)}.ot td.vn::before{content:"Valoare fără TVA: ";color:var(--mute)}.ot td.tv::before{content:"TVA 21%: ";color:var(--mute)}.ot td.v::before{content:"Valoare cu TVA: ";color:var(--mute);font-weight:400}.ot td.v{font-weight:700}.ot td.r{text-align:start}.ot tr.g{display:grid;grid-template-columns:1fr;gap:2px;background:var(--soft);padding:10px 8px}.ot tr.g td{padding:0!important;background:none}.ot tr.g td:empty{display:none}.ot tr.g td.gn,.ot tr.g td.gv,.ot tr.g td.gg{display:flex;justify-content:space-between;font-weight:400}.ot tr.g td.gg{font-weight:700}.ot tr.g td.gn::before{content:"Total fără TVA";color:var(--mute)}.ot tr.g td.gv::before{content:"TVA 21%";color:var(--mute)}.ot tr.g td.gg::before{content:"Total cu TVA"}}
 </style>
 <section class="ohd"><div class="wrap">
+  <div class="ocfg" id="ocfg">
+  <fieldset class="ocf"><legend>Monedă ofertă</legend><div class="seg">
+    <label><input type="radio" name="cur" value="RON" checked><span>RON</span></label>
+    <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
+  </div><p class="rate">Curs de facturare: <b id="rk">—</b> lei/EUR<span id="bnr" hidden></span><span id="bnrd" hidden></span></p></fieldset>
+  <fieldset class="ocf"><legend>Discount</legend><div class="disc"><input id="disc" type="number" min="0" max="90" step="0.5" inputmode="decimal" value="0" aria-label="Discount la prețul de listă, procente"><span>% la prețul de listă</span></div></fieldset>
+  </div>
   <div class="acts">
     <button id="back" type="button">← Modifică datele</button>
     <button id="copy" type="button">Copiază oferta</button>
@@ -407,6 +414,17 @@ details>summary{color:var(--gtx)!important;background:var(--gbg);border:1px soli
 @media (min-width:900px){#rb td:first-child select{width:7.2em}#rb td:first-child,#rb~thead th:first-child{width:7.6em}}
 .lvr{grid-template-columns:8.5em minmax(0,1fr) 5em 4.5em!important}.lvr .lc,.lvr .lm{text-align:end;white-space:nowrap}.lvr .lc{font-weight:600}.drl{grid-template-columns:minmax(0,1fr) 5em 4.5em!important}#lv{padding-inline-end:14px}#grpbox{margin-inline-end:14px}
 .disc{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}.disc input{width:5.5em;min-height:40px;font-size:15px;font-weight:600;text-align:end;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.doclink{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;background:#fff}.doclink:hover{border-color:var(--navy)}
+body.docs .kpis,body.docs .go,body.docs .client{display:none!important}
+.docsw{padding-block:18px 40px}.dhead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:6px}.dhead h2{margin:0;font-size:20px}.dhead .back{min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.dcard{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.dth{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;aspect-ratio:210/297}.dth img{width:100%;height:100%;object-fit:cover;display:block}.dth span{display:grid;place-items:center;height:100%;font-weight:800;color:var(--red)}
+.dcard h4{margin:0 0 4px;font-size:15px}.dcard p{margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.4}.dact{display:flex;gap:8px;flex-wrap:wrap}.dact .btn{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px}.dact .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:600px){.doclink{font-size:12px;padding:4px 10px}.dcard{grid-template-columns:84px minmax(0,1fr)}}
+@media(max-width:480px){.logos img{height:26px!important}.logos .rdx,.logos .rdx svg{height:15px!important}.doclink{font-size:11.5px;padding:3px 8px}}
+.ocfg{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 28px;margin-bottom:10px}.ocfg fieldset{border:0;margin:0;padding:0;min-width:0}.ocfg legend{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}.ocfg .seg{display:flex;gap:8px}.ocfg .seg label span{min-height:38px;min-width:90px}.ocfg .rate{margin:6px 0 0;font-size:12.5px}
+@media (min-width:900px){.ohd .ocfg{grid-column:1/-1;grid-row:2;margin:4px 0 0}.ocfg fieldset>legend{float:left;height:38px;display:flex;align-items:center;width:auto;margin-right:12px}.ocfg fieldset>.rate{margin-left:0;clear:both}}
+@media(max-width:899px){.ocfg{flex-direction:column;gap:12px}}
 </style>
 <script>
 {
@@ -569,10 +587,11 @@ function render(){reprice();
   save();
 }
 
-function placeH1(){const h=$('h1'),dk=matchMedia('(min-width:900px)').matches,lw=document.querySelector('.logos .wrap'),tw=document.querySelector('.top .wrap');if(dk&&h.parentElement!==lw)lw.insertBefore(h,lw.querySelector('.rdx'));else if(!dk&&h.parentElement!==tw)tw.appendChild(h)}matchMedia('(min-width:900px)').addEventListener('change',()=>{placeH1();fitH1()});
+function placeH1(){const h=$('h1'),dk=matchMedia('(min-width:900px)').matches,lw=document.querySelector('.logos .wrap'),tw=document.querySelector('.top .wrap');if(dk&&h.parentElement!==lw)lw.insertBefore(h,lw.querySelector('.doclink'));else if(!dk&&h.parentElement!==tw)tw.appendChild(h)}matchMedia('(min-width:900px)').addEventListener('change',()=>{placeH1();fitH1()});
 function placeConcl(){const c=$('concl'),dk=matchMedia('(min-width:900px)').matches,w=$('warn'),a=document.querySelector('aside.opts');if(dk&&c.previousElementSibling!==w)w.after(c);else if(!dk&&c.parentElement!==a)a.appendChild(c)}
 function fitH1(){placeH1();placeConcl();const h=$('h1');h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);while(h.scrollWidth>h.clientWidth+1&&f>12){f-=.5;h.style.fontSize=f+'px'}}addEventListener('resize',fitH1);
-function route(){const off=location.hash==='#oferta';$('pDate').hidden=off;$('pOffer').hidden=!off;$('h1').textContent=off?'Ofertă încălzire în pardoseală':'Configurator încălzire în pardoseală';fitH1();if(off)scrollTo(0,0)}
+let docsDone=false;async function loadDocs(){if(docsDone)return;try{const d=await (await fetch('docs.json',{cache:'no-store'})).json();const gs=[...new Set(d.docs.map(x=>x.g||'Altele'))];$('docl').innerHTML=gs.map(g=>`<h3 class="dh">${esc(g)}</h3><div class="dgrid">${d.docs.filter(x=>(x.g||'Altele')===g).map(x=>`<article class="dcard"><a href="${esc(x.f)}" target="_blank" rel="noopener" class="dth">${x.i?`<img src="${esc(x.i)}" alt="">`:'<span>PDF</span>'}</a><div><h4>${esc(x.t)}</h4>${x.d?`<p>${esc(x.d)}</p>`:''}<div class="dact"><a class="btn" href="${esc(x.f)}" target="_blank" rel="noopener">Deschide</a><a class="btn ghost" href="${esc(x.f)}" download>Descarcă</a></div></div></article>`).join('')}</div>`).join('');docsDone=true}catch(e){$('docl').innerHTML='<p class="dex">Documentația nu s-a putut încărca.</p>'}}
+function route(){const off=location.hash==='#oferta',doc=location.hash==='#documentatie';$('pDate').hidden=off||doc;$('pOffer').hidden=!off;$('pDocs').hidden=!doc;document.body.classList.toggle('docs',doc);if(doc)loadDocs();$('h1').textContent=doc?'Documentație':off?'Ofertă încălzire în pardoseală':'Configurator încălzire în pardoseală';fitH1();if(off)scrollTo(0,0)}
 function flash(t){$('msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('msg').textContent='',5000)}
 const loadJS=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});
 const img64={};
@@ -737,7 +756,7 @@ $('clr').onclick=()=>{undoRow=null;$('undo').hidden=true;rooms=[['parter','Camer
 document.querySelectorAll('input[type=radio]').forEach(e=>e.addEventListener('change',render));$('disc').addEventListener('input',render);
 
 for(const id of Object.values(CF))$(id).addEventListener('input',render);
-$('toOffer').onclick=()=>{location.hash='oferta'};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
+$('toOffer').onclick=()=>{location.hash='oferta'};$('docsBack').onclick=()=>{location.hash=''};document.querySelector('[data-go]').onclick=()=>{location.hash='oferta'};
 $('back').onclick=()=>{location.hash='date'};
 addEventListener('hashchange',route);
 $('concl').addEventListener('click',e=>{if(e.target.closest('[data-go2]'))location.hash='oferta'});
