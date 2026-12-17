@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797491498';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797491711';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -413,7 +413,7 @@ const r2=x=>Math.round(x*100)/100;
 const netOf=g=>r2(g/(1+VAT));const gTot=lst=>{let n=0,t=0;for(const [it,q] of lst)if(it.p){n+=netOf(it.p*q);t+=it.p*q}n=r2(n);t=r2(t);return{n,v:r2(t-n),t}};
 const dName=d=>`${LVN[d.l]} · Distribuitor D${d.n}`;
 const dKit=d=>`KIT-R553FZY${String(40+d.sz).padStart(3,'0')}${document.querySelector('input[name=pump]:checked').value==='da'?'-P':''}`;
-const dCas=d=>d.sz<=6?'R500Y223':d.sz<=10?'R500Y224':'R500Y225';
+const casOf=(c,pmp)=>pmp?(c<=6?'R500Y223':c<=10?'R500Y224':'R500Y225'):(c<=8?'R500Y112':c<=10?'R500Y113':'R500Y114');const dCas=d=>casOf(d.sz,opt('pump')==='da');
 const dEq=d=>[[dKit(d),1],[dCas(d),1],['K494AY001',d.th],['R473X221',d.sv],['PM100Y011',d.sv>0?1:0]].filter(x=>x[1]>0);
 const schSVG=(d,pdf,ki)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8',line:'#8a94a3',nav:'#1f2a3a',red:'#d23a3a',blue:'#2f6fd0',grn:'#0f6e56',gbg:'#e8f5ef',flr:'#fbfaf7'}:{ink:'var(--ink)',mute:'var(--mute)',box:'var(--soft)',line:'var(--mute)',nav:'var(--navy)',red:'#d23a3a',blue:'#3b7be0',grn:'var(--gtx)',gbg:'var(--gbg)',flr:'var(--bg)'};
  const X=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;'),F=pdf?'Roboto':'inherit';
@@ -512,7 +512,7 @@ function calc(){
     bins.forEach((b,j)=>{const d={l,j:j+1,n:D.length+1,k:bins.length,a:b.a,c:b.c,sz:Math.max(2,b.c),rs:b.rs,th:b.rs.filter(p=>p.t).length,sv:b.rs.reduce((s,p)=>s+(p.t?p.c:0),0),over:b.a>MAXA+1e-9||b.c>MAXC};D.push(d);if(d.over)notes.push(`${dName(d)} depășește limita: ${int(b.a)} mp · ${b.c} circuite (max. ${MAXA} mp / ${MAXC} circuite). Mută o cameră pe alt distribuitor.`)})}
   const dist=D.map(d=>d.sz);
   const N=dist.length,SC=dist.reduce((s,x)=>s+x,0),pad=n=>String(40+n).padStart(3,'0');
-  for(const c of dist){add(c<=6?'R500Y223':c<=10?'R500Y224':'R500Y225',1);
+  for(const c of dist){add(casOf(c,pump),1);
     if(mode==='kit')add(`KIT-R553FZY${pad(c)}${pump?'-P':''}`,1);else add(`R553FZY${pad(c)}`,1)}
   if(mode==='comp'){if(pump){add('R557KY003',N);add('P76WIY017',N);add('R588LY001',2*N)}else{add('R554IY005',2*N);add('R259X007',2*N)}add('R179EX024',SC*2)}
   add('K494AY001',TH);add('PM100Y011',D.filter(d=>d.sv>0).length);add('R473X221',SV);
