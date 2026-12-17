@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797491796';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797491881';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -216,7 +216,7 @@ legend{font-weight:700;margin-bottom:8px}
   <fieldset><legend>Monedă ofertă</legend><div class="seg">
     <label><input type="radio" name="cur" value="RON" checked><span>RON</span></label>
     <label><input type="radio" name="cur" value="EUR"><span>EUR</span></label>
-  </div><p class="rate">Curs BNR EUR <b id="bnr">—</b> <small id="bnrd"></small><span>+ 1% = <b id="rk">—</b> lei/EUR</span></p></fieldset>
+  </div><p class="rate">Curs de facturare: <b id="rk">—</b> lei/EUR<span id="bnr" hidden></span><span id="bnrd" hidden></span></p></fieldset>
   <div><legend>Distribuitoare</legend><p class="dex">Un circuit acoperă cel mult 9 mp (circa 90 ml țeavă). Un distribuitor are cel mult 12 circuite și 90 mp; peste aceste limite camerele se împart pe mai multe distribuitoare.</p><div class="lv" id="lv"></div><div id="grpbox"></div></div>
   <div class="concl" id="concl" aria-live="polite"></div>
 </aside>
