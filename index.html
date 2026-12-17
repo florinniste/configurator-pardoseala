@@ -68,7 +68,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797503135';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797503202';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -464,7 +464,7 @@ const VAT=0.21;let MAXC=12,MAXA=90;
 const r2=x=>Math.round(x*100)/100;
 const netOf=g=>r2(g/(1+VAT));const gTot=lst=>{let n=0,t=0;for(const [it,q] of lst)if(it.p){n+=netOf(it.p*q);t+=it.p*q}n=r2(n);t=r2(t);return{n,v:r2(t-n),t}};
 const dName=d=>`${LVN[d.l]} · Distribuitor D${d.n}`;
-const mfr=c=>/^FLX-/.test(c)?'FLUX AA':'Giacomini';const FLX=()=>opt('brand')==='flx',flxSz=c=>Math.min(14,Math.max(4,c+(c%2))),kSz=d=>FLX()?flxSz(d.sz):d.sz;
+const mfr=c=>/^FLX-/.test(c)?'FLUX AA':/^DOX/i.test(c)?'Radox':'Giacomini';const FLX=()=>opt('brand')==='flx',flxSz=c=>Math.min(14,Math.max(4,c+(c%2))),kSz=d=>FLX()?flxSz(d.sz):d.sz;
 const kitOf=(c,pmp,fx)=>fx?`FLX-D-${String(flxSz(c)).padStart(2,'0')}`:`KIT-R553FZY${String(40+c).padStart(3,'0')}${pmp?'-P':''}`;
 const dKit=d=>kitOf(d.sz,opt('pump')==='da',FLX());
 const casOf=(c,pmp,fx)=>fx?(c=flxSz(c),pmp?(c<=6?'FLX-C800':c<=10?'FLX-C1000':'FLX-C1200'):(c<=6?'FLX-C600':c<=10?'FLX-C800':'FLX-C1000')):pmp?(c<=6?'R500Y223':c<=10?'R500Y224':'R500Y225'):(c<=8?'R500Y112':c<=10?'R500Y113':'R500Y114');const dCas=d=>casOf(d.sz,opt('pump')==='da',FLX());
