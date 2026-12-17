@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797492109';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797492380';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -404,6 +404,7 @@ details>summary{color:var(--gtx)!important;background:var(--gbg);border:1px soli
 .rate{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--mute);margin-top:6px}.rate input{width:6.5em;min-height:30px;font-size:14px;padding:2px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.rate b{color:var(--ink)}
 @media (min-width:900px){aside fieldset>legend{float:left;width:9.5em;margin:0;padding:0;line-height:1.2;align-self:center}aside fieldset{display:block}aside fieldset::after{content:'';display:block;clear:both}aside fieldset>legend{height:44px;display:flex;align-items:center}aside fieldset>.seg{overflow:hidden}aside fieldset>.seg label span{min-height:44px;padding-block:4px}aside fieldset>.rate{margin-left:9.5em;margin-top:4px}}
 @media (min-width:900px){#rb td:first-child select{width:7.2em}#rb td:first-child,#rb~thead th:first-child{width:7.6em}}
+.lvr{grid-template-columns:8.5em minmax(0,1fr) 5em 4.5em!important}.lvr .lc,.lvr .lm{text-align:end;white-space:nowrap}.lvr .lc{font-weight:600}.drl{grid-template-columns:minmax(0,1fr) 5em 4.5em!important}#lv{padding-inline-end:14px}#grpbox{margin-inline-end:14px}
 </style>
 <script>
 {
@@ -536,7 +537,7 @@ const today=()=>new Date().toLocaleDateString('ro-RO');
 function render(){reprice();
   const r=calc();last=r;
   rooms.forEach((x,i)=>{const a=num(x[2]);const ec=$('c'+i);if(ec)ec.textContent=a?Math.ceil(a/9):''});
-  $('lv').innerHTML=r.D.map(d=>`<div class="dr"><div class="lvr"><span>${esc(LVN[d.l])} · D${d.n}</span><div class="t"><i class="${d.a>MAXA*.95||d.c>=MAXC?'hot':''}" style="width:${Math.min(100,d.a/MAXA*100).toFixed(1)}%"></i></div><span>${int(d.a)} mp · ${d.sz} circ.</span></div><div class="drl">${d.rs.map(p=>`<span>${esc(p.n)}</span><b>${p.c} circ.</b><span>${esc(mp(p.a))}</span>`).join('')}</div></div>`).join('')||'<div class="drn">Adaugă camere cu suprafață.</div>';
+  $('lv').innerHTML=r.D.map(d=>`<div class="dr"><div class="lvr"><span>${esc(LVN[d.l])} · D${d.n}</span><div class="t"><i class="${d.a>MAXA*.95||d.c>=MAXC?'hot':''}" style="width:${Math.min(100,d.a/MAXA*100).toFixed(1)}%"></i></div><b class="lc">${d.c} circ.</b><span class="lm">${esc(mp(d.a))}</span></div><div class="drl">${d.rs.map(p=>`<span>${esc(p.n)}</span><b>${p.c} circ.</b><span>${esc(mp(p.a))}</span>`).join('')}</div></div>`).join('')||'<div class="drn">Adaugă camere cu suprafață.</div>';
   const wh=r.notes.map(n=>`<div class="note" role="alert"><b>⚠ Atenție:</b> ${esc(n)}</div>`).join('');$('owarn').innerHTML=wh;
   $('warn').innerHTML=wh;$('grpbox').innerHTML=r.grp.map(g=>{const opts=n=>Array.from({length:g.K+1},(_,j)=>`<option value="${j+1}"${j+1===n?' selected':''}>${j<g.K?'D'+(g.base+j+1):'Distribuitor nou'}</option>`).join('');
     const tot=g.tb.map(({a,c},j)=>{const bad=a>MAXA+1e-9||c>MAXC;return 1?`<span class="gt ${bad?'bad':'ok'}">D${g.base+j+1}: ${int(a)} mp · ${c} circ. ${bad?'✕ peste limită':'✓'}</span>`:''}).join('');
