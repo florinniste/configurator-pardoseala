@@ -66,7 +66,7 @@ html{scroll-padding-top:70px}
 .fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
 @media(max-width:700px){.ohd .acts button{font-size:15px;padding:6px 8px;white-space:nowrap}.facts{grid-template-columns:minmax(0,1fr)}.fbox:nth-child(2) dl{grid-template-columns:auto minmax(0,1fr)}}
 </style>
-<script>/*autoupdate*/(function(){var B='1797484586';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>/*autoupdate*/(function(){var B='1797484765';if(!/github\.io$/.test(location.hostname))return;function chk(){fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B)location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(function(){})}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 </head>
 <body>
 
@@ -410,10 +410,11 @@ const schSVG=(d,pdf,ki)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8
  const R=(x,y,w,h,f,st,r=8,sw=1.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" style="fill:${f};stroke:${st};stroke-width:${sw}"/>`;
  const L=(x1,y1,x2,y2,c,w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${c};stroke-width:${w};stroke-linecap:round"/>`;
  const PL=(pts,c,w)=>`<polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linejoin:round"/>`;
+ const RP=(pts,c,w,rad)=>{const f=v=>v.toFixed(1);let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;for(let i=1;i<pts.length;i++){const B=pts[i];if(i===pts.length-1){d+=` L${f(B[0])} ${f(B[1])}`;break}const A=pts[i-1],C=pts[i+1];const l1=Math.hypot(B[0]-A[0],B[1]-A[1]),l2=Math.hypot(C[0]-B[0],C[1]-B[1]);if(!l1||!l2){continue}const r=Math.min(rad,l1/2,l2/2);const p1=[B[0]-(B[0]-A[0])/l1*r,B[1]-(B[1]-A[1])/l1*r],p2=[B[0]+(C[0]-B[0])/l2*r,B[1]+(C[1]-B[1])/l2*r];d+=` L${f(p1[0])} ${f(p1[1])} Q${f(B[0])} ${f(B[1])} ${f(p2[0])} ${f(p2[1])}`}return `<path d="${d}" style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round"/>`};
  const S=40,PI=0.1,pp=PI*S; // 40 px = 1 m; pas 10 cm = 4 px
  const ring=(w,h,o0)=>{const pts=[];let o=o0,first=true;while(w-2*o>2*pp&&h-2*o>2*pp){const Lx=o,Rx=w-o,Ty=o,By=h-o;if(first){pts.push([Lx,By]);first=false}pts.push([Lx,Ty],[Rx,Ty],[Rx,By],[Math.min(o+2*pp,Rx),By]);o+=2*pp}return pts};
  const coil=(x0,y0,w,h)=>{const a=ring(w,h,pp/2),b=ring(w,h,pp*1.5);if(!a.length)return'';const sh=q=>[x0+q[0],y0+q[1]];const A=a.map(sh),B=b.map(sh);
-   let o=PL([[x0,A[0][1]],...A],P.red,1.1);if(B.length){o+=PL([[x0,B[0][1]],...B],P.blue,1.1)+PL([A[A.length-1],B[B.length-1]],P.red,1.1)}return o};
+   const rr=pp*0.9;let o=RP([[x0-1,A[0][1]],...A],P.red,1.1,rr);if(B.length){o+=RP([[x0-1,B[0][1]],...B],P.blue,1.1,rr);const a=A[A.length-1],b=B[B.length-1],my=(a[1]+b[1])/2,ry=Math.abs(a[1]-b[1])/2||pp/2;o+=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} C${(a[0]-ry*1.4).toFixed(1)} ${a[1].toFixed(1)} ${(b[0]-ry*1.4).toFixed(1)} ${b[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}" style="fill:none;stroke:${P.red};stroke-width:1.1"/>`}return o};
  const G=14,RX=300;const rows=d.rs.map(p=>{const n=Math.max(1,p.c),rw=Math.sqrt(p.a*1.3),rh=p.a/rw;return{p,n,rw,rh,pw:rw*S,ph:rh*S}});
  let y=0;rows.forEach(r=>{r.h=Math.max(r.ph+16,96);r.y=y;y+=r.h+G});const H=Math.max(y-G,d.sv?300:250);const W=Math.max(760,RX+30+Math.max(...rows.map(r=>r.pw))+240);
  let o='';
@@ -428,7 +429,7 @@ const schSVG=(d,pdf,ki)=>{const P=pdf?{ink:'#1f2733',mute:'#5b6472',box:'#f3f5f8
   o+=`<rect x="${x0}" y="${y0}" width="${r.pw.toFixed(1)}" height="${r.ph.toFixed(1)}" style="fill:${P.flr};stroke:${P.ink};stroke-width:2.4"/>`;
   for(let j=0;j<n;j++){const sy=y0+j*sh;if(j)o+=`<line x1="${x0}" y1="${sy}" x2="${x0+r.pw}" y2="${sy}" style="stroke:${P.line};stroke-width:.6;stroke-dasharray:3 3"/>`;
    o+=coil(x0,sy,r.pw,sh);
-   const ya=sy+sh-pp/2,yb=sy+sh-pp*1.5;o+=L(212,yb,x0,yb,P.blue,1.2)+L(200,ya,x0,ya,P.red,1.2);
+   const ya=sy+sh-pp/2,yb=sy+sh-pp*1.5;o+=RP([[212,yb-14],[212,yb],[x0,yb]],P.blue,1.4,8)+RP([[200,ya-14],[200,ya],[x0,ya]],P.red,1.4,8);
    cn++;o+=T(262,yb-4,'C'+cn,{c:P.mute,s:9.5,b:1});
    if(p.t)o+=`<rect x="${222+(j%2)*14}" y="${(ya+yb)/2-4}" width="10" height="8" rx="2" style="fill:${P.nav}"/>`}
   if(p.t){const tx=x0+r.pw-30,ty=y0+6;o+=R(tx,ty,24,18,P.gbg,P.grn,4)+T(tx+12,ty+13,'°C',{c:P.grn,b:1,s:9.5,a:'middle'})}
